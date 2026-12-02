@@ -3,14 +3,16 @@ import {
        CheckCircle,
        ChefHat,
        Clock,
+       ConciergeBell,
        PackageCheck,
+       XCircle,
 } from "lucide-react";
 
 const KitchenTabs = ({ KitchenTabsProps }) => {
        const { activeTab, setActiveTab, getCount } = KitchenTabsProps
        const tabs = [
               {
-                     id: "all",
+                     id: "All",
                      label: "All Orders",
                      icon: PackageCheck,
               },
@@ -27,19 +29,24 @@ const KitchenTabs = ({ KitchenTabsProps }) => {
               {
                      id: "Ready",
                      label: "Ready",
+                     icon: ConciergeBell,
+              },
+              {
+                     id: "Served",
+                     label: "Served",
                      icon: CheckCircle,
               },
        ];
 
        return (
-              <div className="my-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="my-2 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
                      {tabs.map((tab) => {
                             const Icon = tab.icon;
                             const isActive = activeTab === tab.id;
                             return (
                                    <button key={tab.id}
                                           onClick={() => setActiveTab(tab.id)}
-                                          className={`flex items-center justify-between rounded-xl border px-4 py-3 transition ${isActive
+                                          className={`flex items-center justify-between rounded-xl border px-2 py-3 transition ${isActive
                                                  ? "border-orange-500 bg-orange-500 text-white shadow-md"
                                                  : "border-gray-200 bg-white text-gray-700 hover:border-orange-300"
                                                  }`}

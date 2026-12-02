@@ -8,7 +8,7 @@ const CancelOrderPopUP = ({ cancelProps }) => {
        const [loading, setLoading] = useState(false)
        const { setPopup, setShowPopUp } = usePopup();
        const { setCancelOrderPopUP, order } = cancelProps
-       const { customerDetails } = useCustomerAuth()
+       const {  setAllOrders } = useCustomerAuth();
 
        const handleCancelOrder = async (OrderId: any) => {
               try {
@@ -23,6 +23,15 @@ const CancelOrderPopUP = ({ cancelProps }) => {
                      })
                      setShowPopUp(true)
                      setCancelOrderPopUP(false)
+                     if (data.success) {
+                            setAllOrders((prevOrders: any) =>
+                                   prevOrders.map((order: any) =>
+                                          order._id === data.OrderId
+                                                 ? { ...order, status: "Cancel" }
+                                                 : order
+                                   )
+                            );
+                     }
               } catch (error) {
                      console.log(error);
               } finally {

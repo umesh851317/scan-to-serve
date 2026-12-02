@@ -6,14 +6,10 @@ const TableSession = require("../models/TableSession");
 async function GetTableSessionDetails(req, res) {
        try {
               const { sessionId } = req.params;
-              const sessionDetails = await TableSession.findOne({
-                     _id: sessionId,
-                     isSessionActive: true
-              })
+              const sessionDetails = await TableSession.findOne({ _id: sessionId })
               if (!sessionDetails) {
                      return res.status(404).json({
-                            error: error,
-                            success: true,
+                            success: false,
                             message: "Session details not found...."
                      })
               }
@@ -27,19 +23,19 @@ async function GetTableSessionDetails(req, res) {
                      paymentstatus: "PENDING"
               })
 
-              if (!paymentRequest) {
-                     return res.status(404).json({
-                            error: error,
-                            success: true,
-                            message: "Fetch succefully...."
-                     })
-              }
+              // if (paymentRequest.length > 0) {
+              //        return res.status(404).json({
+              //               error: error,
+              //               success: false,
+              //               message: "there is not payment request generate yet...."
+              //        })
+              // }
 
               const orders = await OrderDetails.find({ sessionId })
               if (!orders) {
                      return res.status(404).json({
                             error: error,
-                            success: true,
+                            success: false,
                             message: "Order not found...."
                      })
               }
@@ -54,17 +50,22 @@ async function GetTableSessionDetails(req, res) {
                             orderTotal
                      };
               });
-
               return res.status(200).json({
-                     response: { members, paymentRequest, SessionOrders: orderData },
+                     response: {
+                            members,
+                            paymentRequest,
+                            SessionOrders: orderData,
+                            sessionEnd: !sessionDetails.isSessionActive
+                     },
                      success: true,
                      message: "Fetch succefully...."
               })
        } catch (error) {
+              console.log(error)
               return res.status(500).json({
                      error: error,
-                     success: true,
-                     message: "Fetch succefully...."
+                     success: false,
+                     message: "server error...."
               })
        }
 }
@@ -99,6 +100,15 @@ async function handleAcceptRequestCashPayment(req, res) {
 
        cashRequest.save();
 
+       // for real time updates
+       const io = req.app.get("io");
+       const room = String(cashRequest.sessionId)
+       const response = {
+              message: `cash Payment Accepted...`,
+              orderIds: orderIds,
+              sessionId: cashRequest.sessionId,
+       }
+       io.to(room).emit("cash-Accepted", response);
        return res.json({
               cashRequest, updatedOrders,
               success: true,
@@ -176,7 +186,15 @@ async function handleCreateCashPaymentByAdmin(req, res) {
                             message: "request failed for cash payment"
                      })
               }
-
+              // for real time updates
+              const io = req.app.get("io");
+              const room = String(sessionId)
+              const response = {
+                     message: `cash Payment Accepted...`,
+                     orderIds: selectOrderIds,
+                     sessionId: sessionId,
+              }
+              io.to(room).emit("cash-Accepted", response);
               return res.status(201).json({
                      success: true,
                      message: `cash payment accepted`
@@ -201,7 +219,7 @@ async function handleEndTableSessionByAdmin(req, res) {
        }
        if (!isSessionExist.isSessionActive) {
               return res.status(404).json({
-                     success: false,
+                     success: true,
                      message: "session already end..."
               })
        }
@@ -219,7 +237,7 @@ async function handleEndTableSessionByAdmin(req, res) {
        await TableSession.findByIdAndUpdate(
               sessionId,
               { isSessionActive: false },
-              { new: true }
+              { returnDocument: "after", }
        );
        await Table.findOneAndUpdate(
               { sessionId: sessionId },
@@ -234,6 +252,14 @@ async function handleEndTableSessionByAdmin(req, res) {
               },
               { returnDocument: "after", }
        );
+       if (!sessionId) return;
+       const room = sessionId;
+       // Notify only customers in this session
+       const io = req.app.get("io");
+       io.to(room).emit("session-endByAdmin", {
+              sessionId,
+              message: "The restaurant has ended your table session.",
+       });
        return res.status(200).json({
               success: true,
               message: "session end succefully..."
@@ -241,4 +267,31 @@ async function handleEndTableSessionByAdmin(req, res) {
 
 
 }
-module.exports = { GetTableSessionDetails, handleAcceptRequestCashPayment, handleCreateCashPaymentByAdmin, handleEndTableSessionByAdmin }
+
+async function handlePaymentRequest(req, res) {
+       try {
+              const { restaurantId } = req.user;
+
+              const paymentRequest = await PaymentDetails.find({
+                     restaurantId,
+                     paymentMethod: "CASH",
+                     paymentstatus: "PENDING"
+              });
+
+              return res.status(200).json({
+                     success: true,
+                     message: "Payment requests fetched successfully",
+                     paymentRequest
+              });
+
+       } catch (error) {
+              console.error("Error fetching payment requests:", error);
+              return res.status(500).json({
+                     success: false,
+                     message: "Internal server error",
+                     error: error.message
+              });
+       }
+}
+
+module.exports = { GetTableSessionDetails, handleAcceptRequestCashPayment, handleCreateCashPaymentByAdmin, handleEndTableSessionByAdmin, handlePaymentRequest }

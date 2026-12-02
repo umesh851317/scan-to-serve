@@ -1,3 +1,4 @@
+import React from "react";
 import BillSummary from "./BillSummary";
 import CashPaymentRequest from "./CashPaymentRequest";
 import EndTableSessionButton from "./EndTableSessionButton";
@@ -5,10 +6,10 @@ import MemberList from "./MemberList";
 import OrderList from "./OrderList";
 
 const SessionDetails = ({ sessionDetailsProps }) => {
-       const { table, cashRequest, members, sessionOrders, loading } = sessionDetailsProps
-       console.log(table.sessionId)
+       const { table, cashRequest, members, sessionOrders, loading, setTables, setSelectedTable, isSessionEnd, setCashRequest,
+              setPaymentRequest, setSessionOrders } = sessionDetailsProps;
        const totalTableAmount = sessionOrders
-              .filter((order: any) => order.status !== "Cancel")
+              .filter((order: any) => order?.status !== "Cancel")
               .reduce((total: any, order: any) =>
                      total + Number(order.orderTotal),
                      0);
@@ -24,7 +25,6 @@ const SessionDetails = ({ sessionDetailsProps }) => {
                      0);
 
        const remainingAmount = totalTableAmount - paidAmount - pendingAmount;
-
        return (
               <div className="min-h-full flex flex-col w-full">
                      {/* TABLE HEADER */}
@@ -63,13 +63,24 @@ const SessionDetails = ({ sessionDetailsProps }) => {
                                    table.isOccupied ?
                                           (
                                                  <div className="flex w-full">
-
                                                         {/* LEFT CONTENT - SCROLLABLE */}
                                                         <div className="min-w-0 flex-1 space-y-3 p-3">
                                                                {
+                                                                      isSessionEnd && (
+                                                                             <div className="rounded-lg bg-red-100 mx-3 p-2 mt-2 text-center font-medium text-red-700">
+                                                                                    Session is no longer active.
+                                                                             </div>
+                                                                      )
+                                                               }
+                                                               {
                                                                       cashRequest && (
                                                                              cashRequest.map((request: any, index: any) =>
-                                                                                    <CashPaymentRequest key={index} request={request} />
+                                                                                    <CashPaymentRequest key={index} CashPaymentRequestProps={{
+                                                                                           request,
+                                                                                           setCashRequest,
+                                                                                           setPaymentRequest,
+                                                                                           sessionOrders, setSessionOrders
+                                                                                    }} />
                                                                              )
                                                                       )
                                                                }
@@ -78,7 +89,7 @@ const SessionDetails = ({ sessionDetailsProps }) => {
                                                                {/* ORDERS */}
                                                                {!loading &&
                                                                       <OrderList ordersListProps={{
-                                                                             orders: sessionOrders,
+                                                                             orders: sessionOrders,setSessionOrders,
                                                                              sessionId: table.sessionId,
                                                                              tableId: table._id
                                                                       }} />
@@ -89,18 +100,19 @@ const SessionDetails = ({ sessionDetailsProps }) => {
                                                         {
                                                                !loading &&
                                                                <div className="w-85 shrink-0 border-l border-gray-700 p-3 flex flex-col gap-2">
-                                                                      <div className="sticky top-20">
+                                                                      <div className="sticky top-23 flex flex-col gap-2">
                                                                              <BillSummary billSummaryProps={{
                                                                                     totalTableAmount, paidAmount, pendingAmount, remainingAmount, tableNumber: table.tableNumber
                                                                              }}
                                                                              />
+                                                                             <EndTableSessionButton
+                                                                                    EndTableSessionButtonProps={{
+                                                                                           sessionId: table.sessionId,
+                                                                                           orders: sessionOrders, setTables,
+                                                                                           setSelectedTable, tableId: table._id
+                                                                                    }}
+                                                                             />
                                                                       </div>
-                                                                      <EndTableSessionButton
-                                                                             EndTableSessionButtonProps={{
-                                                                                    sessionId: table.sessionId,
-                                                                                    orders: sessionOrders,
-                                                                             }}
-                                                                      />
                                                                </div>
                                                         }
                                                  </div>
@@ -121,5 +133,4 @@ const SessionDetails = ({ sessionDetailsProps }) => {
        );
 };
 
-export default SessionDetails
-
+export default React.memo(SessionDetails);

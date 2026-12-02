@@ -9,9 +9,10 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import OrderItemCard from "../../../Ui/Customer/OrderItemCard";
+import { useCustomerAuth } from "../../../context/CustomerContext";
 
-const Orders = ({ ordersProps }) => {
-       const { allOrders } = ordersProps;
+const Orders = () => {
+       const { allOrders, setAllOrders } = useCustomerAuth();
        const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
        const [statusFilter, setStatusFilter] = useState("All");
        const statusFilters = [
@@ -85,13 +86,7 @@ const Orders = ({ ordersProps }) => {
                                                  <button
                                                         key={status}
                                                         onClick={() => setStatusFilter(status)}
-                                                        className={`
-                                          rounded-full px-4 py-2 text-sm font-semibold
-                                          transition active:scale-95
-                                          ${isActive
-                                                                      ? "bg-orange-500 text-white"
-                                                                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                                                               }
+                                                        className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${isActive ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}
                                    `}
                                                  >
                                                         {status === "Cancel"
@@ -168,6 +163,7 @@ const Orders = ({ ordersProps }) => {
                                                                orderprops={{
                                                                       order,
                                                                       expanded: expandedOrder === order._id,
+                                                                      setAllOrders
                                                                }}
                                                         />
                                                  </div>

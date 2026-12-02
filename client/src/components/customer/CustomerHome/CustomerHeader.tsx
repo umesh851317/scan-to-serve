@@ -3,7 +3,7 @@ import { useCustomerAuth } from '../../../context/CustomerContext'
 
 const CustomerHeader = ({ headerProps }) => {
   const { customerDetails } = useCustomerAuth()
-  const { setIsOpenNavigation } = headerProps
+  const { setIsOpenNavigation } = headerProps;
   return (
     <div className="w-full max-w-full overflow-hidden bg-white px-2 py-1 flex flex-col gap-2">
       <div className="flex w-full h-1/2 items-center justify-between ">

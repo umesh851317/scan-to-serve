@@ -35,7 +35,7 @@ const NavigationPopUp = ({ navigationProps }) => {
               }, 500);
        };
 
-       const handleNavigation = (component) => {
+       const handleNavigation = (component: any) => {
               setCustomerCompo(component);
               closeNavigation();
        };
@@ -92,14 +92,14 @@ const NavigationPopUp = ({ navigationProps }) => {
                             </div>
 
                             {/* Navigation items */}
-                            <div className="flex-1 space-y-2 overflow-y-auto p-3">
+                            <div className="flex-1 overflow-y-auto p-3">
                                    {menuItems.map(({ label, icon: Icon, component }) => (
                                           <button
                                                  key={component}
                                                  onClick={() => handleNavigation(component)}
-                                                 className="flex w-full items-center gap-4 rounded-xl text-left text-gray-700 transition-colors duration-200 hover:bg-gray-100 active:bg-gray-200"
+                                                 className="p-2 flex w-full items-center gap-3 rounded-xl text-left text-gray-700 transition-colors duration-200 hover:bg-gray-100 active:bg-gray-200"
                                           >
-                                                 <Icon size={21} className="shrink-0" />
+                                                 <Icon size={22} className="shrink-0" />
 
                                                  <span className="font-medium">{label}</span>
                                           </button>

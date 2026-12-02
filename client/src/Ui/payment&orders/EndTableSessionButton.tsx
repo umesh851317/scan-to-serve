@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
        Power,
        LoaderCircle,
@@ -9,7 +9,7 @@ import axios from "axios";
 import { usePopup } from "../../context/Popup";
 
 const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
-       const { sessionId, orders = [] } = EndTableSessionButtonProps;
+       const { sessionId, orders = [], setTables, setSelectedTable, tableId } = EndTableSessionButtonProps;
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false);
        const [showWarning, setShowWarning] = useState(false);
@@ -40,6 +40,19 @@ const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
                             { withCredentials: true }
                      );
                      if (data.success) {
+                            setTables((prevTables: any[]) =>
+                                   prevTables.map((table) =>
+                                          table._id === tableId
+                                                 ? {
+                                                        ...table,
+                                                        isOccupied: false,
+                                                        pin: null,
+                                                        sessionId: null,
+                                                 }
+                                                 : table
+                                   )
+                            );
+                            setSelectedTable(null)
                             setPopup({
                                    msg: data.message,
                                    bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
@@ -188,4 +201,4 @@ const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
        );
 };
 
-export default EndTableSessionButton;
+export default React.memo(EndTableSessionButton);

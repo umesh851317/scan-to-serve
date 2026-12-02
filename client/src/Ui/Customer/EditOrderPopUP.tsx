@@ -8,8 +8,10 @@ import {
 } from "lucide-react";
 import { usePopup } from "../../context/Popup";
 import { useState } from "react";
+import { useCustomerAuth } from "../../context/CustomerContext";
 
 const EditOrderPopUP = ({ editProps }) => {
+       const {  setAllOrders } = useCustomerAuth();
        const { setEditOrderPopUP, order } = editProps;
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false);
@@ -73,6 +75,7 @@ const EditOrderPopUP = ({ editProps }) => {
                      setLoading(true);
 
                      const updatedItems = items.map((item: any) => ({
+                            id: item._id,
                             menuId: item.menuId,
                             quantity: item.quantity,
                      }));
@@ -94,9 +97,23 @@ const EditOrderPopUP = ({ editProps }) => {
                      });
 
                      setShowPopUp(true);
-
                      if (data.success) {
                             setEditOrderPopUP(null);
+                            setAllOrders((prevOrders: any) =>
+                                   prevOrders.map((order: any) =>
+                                          order._id === data.OrderId
+                                                 ? {
+                                                        ...order,
+                                                        ...data.order,
+                                                        totalAmount: data.order.orders.reduce(
+                                                               (total: number, item: any) =>
+                                                                      total + item.price * item.quantity,
+                                                               0
+                                                        ),
+                                                 }
+                                                 : order
+                                   )
+                            );
                      }
               } catch (error) {
                      console.log(error);

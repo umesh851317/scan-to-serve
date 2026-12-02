@@ -104,7 +104,19 @@ async function RequestCashPayment(req, res) {
                             message: "request failed for cash payment"
                      })
               }
+              // for real time updates
+              const io = req.app.get("io");
+              const room = String(restaurantId)
+              io.to(room).emit("cash-Payment-Request", {
+                     message: `new cash request from ${updateOrdersData.tableNumber} ...!`,
+                     paymentDetails
+              });
               return res.json({
+                     response: {
+                            paymentStatus: "PENDING",
+                            paymentId: paymentDetails._id,
+                            orderId:updateOrdersData
+                     },
                      success: true,
                      message: "request send for cash payment"
               })

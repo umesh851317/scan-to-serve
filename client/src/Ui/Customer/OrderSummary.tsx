@@ -1,15 +1,13 @@
 import axios from 'axios';
-import { Loader, Loader2, X } from 'lucide-react';
+import { Loader, X } from 'lucide-react';
 import { useState } from 'react'
-import { useParams } from 'react-router-dom';
 import { useCustomerAuth } from '../../context/CustomerContext';
 import { usePopup } from '../../context/Popup';
 
 const OrderSummary = ({ orderSummaryProps }) => {
        const [loading, setLoading] = useState(false)
        const { setPopup, setShowPopUp } = usePopup();
-       const { restaurantId } = useParams();
-       const { customerDetails, cart, setCart } = useCustomerAuth()
+       const { cart, setCart, setAllOrders } = useCustomerAuth()
        const { setShowOrderPopup } = orderSummaryProps
        const [description, setDescription] = useState("");
 
@@ -34,7 +32,10 @@ const OrderSummary = ({ orderSummaryProps }) => {
                                    bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
                             })
                             setShowPopUp(true)
-                            setCart([])
+                            setCart([]);
+                            setAllOrders((preveiesOrder: any) => {
+                                   return [...preveiesOrder, data.orderData];
+                            })
                      } else {
                             setPopup({
                                    msg: data.message,
@@ -96,7 +97,6 @@ const OrderSummary = ({ orderSummaryProps }) => {
                                           className="w-full resize-none rounded-xl border border-gray-300 p-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
                                    />
                             </div>
-
 
                             {/* Buttons */}
                             <div className="flex gap-3">

@@ -7,8 +7,7 @@ import {
 } from "lucide-react";
 
 const KitchenOrderCard = ({ OrderCardProps }) => {
-       const { order, getTimeAgo, updateStatus, loading } = OrderCardProps;
-
+       const { order, getTimeAgo, updateStatus, loading, requestForServedOrder } = OrderCardProps;
        const getNextStatus = (status: any) => {
               if (status === "Pending") return "Preparing";
               if (status === "Preparing") return "Ready";
@@ -73,10 +72,18 @@ const KitchenOrderCard = ({ OrderCardProps }) => {
                                    button: "bg-blue-500 hover:bg-blue-600",
                                    icon: "text-green-600",
                             };
+                     case "Cancel":
+                            return {
+                                   header: "bg-red-200",
+                                   // header: "bg-gradient-to-r from-red-400 to-red-100",
+                                   status: "text-red-700",
+                                   button: "bg-red-500 hover:bg-red-600",
+                                   icon: "text-red-600",
+                            };
 
                      default:
                             return {
-                                   header: "bg-gray-100",
+                                   header: "bg-gray-300",
                                    status: "text-gray-600",
                                    button: "bg-gray-500",
                                    icon: "text-gray-500",
@@ -87,7 +94,7 @@ const KitchenOrderCard = ({ OrderCardProps }) => {
        const style = getCardStyle(order.status);
 
        return (
-              <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col">
+              <div className="overflow-hidden rounded-2xl border border-gray-200  shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col">
 
                      {/* CARD HEADER  */}
                      <div className={`px-3 py-2 ${style.header}`}>
@@ -113,7 +120,7 @@ const KitchenOrderCard = ({ OrderCardProps }) => {
                      </div>
 
                      {/* ITEMS */}
-                     <div className="px-3 py-1">
+                     <div className={`px-3 py-1`}>
                             <div className="space-y-2">
                                    {order.orders.map(
                                           (item: any) => (
@@ -135,23 +142,47 @@ const KitchenOrderCard = ({ OrderCardProps }) => {
                             </div>
 
                      </div>
+
+                     {/* ORDER DESCRIPTION */}
+                     {order.description && order.status !== "Cancel" && (
+                            <div className="m-2 px-3 py-1 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                                   <p className="mb-1 text-xs font-semibold uppercase text-amber-700">
+                                          Special Instructions
+                                   </p>
+
+                                   <p className="text-sm leading-relaxed text-gray-700 wrap-break-word">
+                                          {order.description}
+                                   </p>
+                            </div>
+                     )}
+
                      {/* BUTTON */}
                      <div className="px-3 pb-3 mt-auto flex">
-                            <button
-                                   disabled={order.status === "served" || loading}
-                                   onClick={() => updateStatus(order._id, getNextStatus(order.status))}
-                                   className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-400 ${style.button}`}>
-                                   {
-                                          loading ? (
-                                                 <Loader className="animate-spin" />
-                                          ) : (
-                                                 <>
-                                                        {getButtonIcon(order.status)}
-                                                        {getButtonText(order.status)}
-                                                 </>
-                                          )}
-                            </button>
+                            {
+                                   order.status !== "Cancel" &&
+                                          (
+                                                 <button
+                                                        disabled={order.status === "Served" || loading || order.status === "Cancel"}
+                                                        onClick={() =>
+                                                               order.status === "Ready"
+                                                                      ? requestForServedOrder(order._id)
+                                                                      : updateStatus(order._id, getNextStatus(order.status))
+                                                        }
+                                                        className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-400 ${style.button}`}>
+                                                        {
+                                                               loading ? (
+                                                                      <Loader className="animate-spin" />
+                                                               ) : (
+                                                                      <>
+                                                                             {getButtonIcon(order.status)}
+                                                                             {getButtonText(order.status)}
+                                                                      </>
+                                                               )}
+                                                 </button>
+                                          ) 
+                            }
                      </div>
+
               </div>
        );
 };

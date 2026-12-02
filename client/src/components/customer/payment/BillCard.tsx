@@ -7,7 +7,6 @@ const BillCard = ({ billCardProps }) => {
                      {
                             orders.map((order: any) => {
                                    const isSelected = selectedOrders.includes(order._id);
-
                                    const isUnpaid = order.paymentStatus === "UNPAID";
                                    const isPending = order.paymentStatus === "PENDING";
                                    const isPaid = order.paymentStatus === "PAID";

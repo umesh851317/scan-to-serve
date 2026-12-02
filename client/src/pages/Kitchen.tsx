@@ -6,22 +6,24 @@ import KitchenOrderCard from '../components/Kitchen/KitchenOrderCard';
 import EmptyOrders from '../components/Kitchen/EmptyOrders';
 import PopUpMsg from '../components/popUpMsg/PopUpMsg';
 import { usePopup } from '../context/Popup';
+import { useAuth } from '../context/AuthContext';
+import socket from '../socket/socket';
 
 const Kitchen = () => {
        const { showPopUp, setPopup, setShowPopUp } = usePopup();
        const [loadingOrderId, setLoadingOrderId] = useState(null);
        const [loading, setLoading] = useState(false)
-       const [activeTab, setActiveTab] = useState("all");
+       const [activeTab, setActiveTab] = useState("All");
        const [currentTime, setCurrentTime] = useState(new Date());
        const [orders, setOrders] = useState([])
+       const { authUser } = useAuth();
+       const { restaurantId } = authUser;
 
        const GetAllOrders = async () => {
               try {
                      const { data } = await axios.get(
                             `${import.meta.env.VITE_API}/api/kitchen`,
-                            {
-                                   withCredentials: true,
-                            }
+                            { withCredentials: true }
                      )
                      setOrders(data.AllOrders);
               } catch (error) {
@@ -32,13 +34,13 @@ const Kitchen = () => {
        }
 
        const filteredOrders = useMemo(() => {
-              if (activeTab === "all") return orders;
+              if (activeTab === "All") return orders;
 
               return orders.filter((order) => order.status === activeTab);
        }, [orders, activeTab]);
 
        const getCount = (status: any) => {
-              if (status === "all") {
+              if (status === "All") {
                      return orders.length;
               }
               return orders.filter(
@@ -102,12 +104,153 @@ const Kitchen = () => {
               }
        };
 
+       const requestForServedOrder = async (OrderId: any) => {
+              try {
+                     setLoadingOrderId(OrderId);
+                     const { data } = await axios.get(`${import.meta.env.VITE_API}/api/kitchen/${OrderId}`,
+                            {
+                                   withCredentials: true,
+                            }
+                     )
+                     setShowPopUp(true)
+                     setPopup({
+                            msg: data.message,
+                            bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
+                     })
+              } catch (error) {
+                     console.log(error);
+              } finally {
+                     setLoadingOrderId(null);
+              }
+       }
+
        useEffect(() => {
               GetAllOrders()
        }, [])
+       useEffect(() => {
+              if (!restaurantId) return;
+              socket.connect();
+              const joinRestaurant = () => {
+                     socket.emit("join-restaurant", String(restaurantId));
+              };
+              const handleNewOrder = (data: any) => {
+
+                     // Add the new order to the kitchen dashboard
+                     setOrders((prevOrders: any[]) => {
+                            const exists = prevOrders.some(
+                                   (order) => order._id === data.newOrder._id
+                            );
+                            if (exists) return prevOrders;
+                            return [data.newOrder, ...prevOrders];
+                     });
+                     // Optional: show your existing popup notification
+                     setPopup({
+                            msg: data.message,
+                            bgColor: "bg-green-500",
+                     });
+
+                     setShowPopUp(true);
+              };
+
+              const handleServedOrder = (data: any) => {
+                     setOrders((prevOrders: any[]) =>
+                            prevOrders.map((order: any) =>
+                                   order._id == data.orderId
+                                          ? {
+                                                 ...order,
+                                                 status: "Served",
+                                          }
+                                          : order
+                            )
+                     );
+                     setPopup({
+                            msg: data.message,
+                            bgColor: "bg-green-500",
+                     });
+                     setShowPopUp(true);
+              }
+
+              const handleUpdateOrder = (data: any) => {
+                     setOrders((prevOrders) =>
+                            prevOrders.map((order) =>
+                                   order._id === data.orderId
+                                          ? {
+                                                 ...order,
+                                                 orders: order.orders.map((item: any) => {
+                                                        const updatedItem = data.updateItem.find(
+                                                               (updated: any) => updated.id === item._id
+                                                        );
+
+                                                        return updatedItem
+                                                               ? {
+                                                                      ...item,
+                                                                      quantity: updatedItem.quantity,
+                                                               }
+                                                               : item;
+                                                 }),
+                                          }
+                                          : order
+                            )
+                     );
+                     setPopup({
+                            msg: data.message,
+                            bgColor: "bg-green-500",
+                     });
+                     setShowPopUp(true);
+              }
+
+              const handleCancelOrder = (data: any) => {
+                     setOrders((prevOrders) =>
+                            prevOrders.map((order) =>
+                                   order._id === data.orderId
+                                          ? { ...order, status: "Cancel" }
+                                          : order
+                            )
+                     );
+                     setPopup({
+                            msg: data.message,
+                            bgColor: "bg-green-500",
+                     });
+                     setShowPopUp(true);
+              }
+
+              const handlecustomerNotReceived = (data: any) => {
+                     setOrders((prevOrders) =>
+                            prevOrders.map((order) =>
+                                   order._id === data.orderId
+                                          ? { ...order, status: "Ready" }
+                                          : order
+                            )
+                     );
+                     setPopup({
+                            msg: data.message,
+                            bgColor: "bg-green-500",
+                     });
+                     setShowPopUp(true);
+              }
+
+              socket.on("connect", joinRestaurant);
+              socket.on("new-Order", handleNewOrder);
+              socket.on("marked-autoServed-Order", handleServedOrder);
+              socket.on("update-Order", handleUpdateOrder);
+              socket.on("cancel-Order", handleCancelOrder);
+              socket.on("customer-not-received", handlecustomerNotReceived);
+              if (!socket.connected) {
+                     socket.connect();
+              } else {
+                     joinRestaurant();
+              }
+
+              return () => {
+                     socket.off("connect", joinRestaurant);
+                     socket.off("new-order", handleNewOrder);
+                     socket.off("marked-autoServed-Order", handleServedOrder);
+                     socket.off("update-Order", handleUpdateOrder);
+                     socket.off("cancel-Order", handleCancelOrder);
+              };
+       }, [restaurantId])
        return (
               <main className="relative h-screen overflow-hidden">
-
                      {/* Header */}
                      <header className="fixed left-0 top-0 z-50 h-[8vh] w-full">
                             <Header />
@@ -140,6 +283,7 @@ const Kitchen = () => {
                                                                              order,
                                                                              getTimeAgo,
                                                                              updateStatus,
+                                                                             requestForServedOrder,
                                                                              loading: loadingOrderId === order._id
                                                                       }}
                                                                />

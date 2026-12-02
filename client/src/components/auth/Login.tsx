@@ -81,6 +81,7 @@ export default function Login() {
                             <input
                                    type="password"
                                    name="password"
+                                   autoComplete="password"
                                    placeholder="Enter your password"
                                    value={formData.password}
                                    onChange={handleChange}

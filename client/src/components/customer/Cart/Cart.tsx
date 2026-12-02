@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ArrowLeft, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useCustomerAuth } from "../../../context/CustomerContext";
 import OrderSummary from "../../../Ui/Customer/OrderSummary";
 
 const Cart = ({ cartProps }) => {
        const [showOrderPopup, setShowOrderPopup] = useState(false);
        const { setCustomerCompo } = cartProps
-       const { totalCartItems, cart, increaseQty, decreaseQty } = useCustomerAuth()
+       const { totalCartItems, cart, increaseQty, decreaseQty, } = useCustomerAuth()
 
        // Total price
        const totalPrice = cart.reduce(
@@ -44,17 +44,12 @@ const Cart = ({ cartProps }) => {
                                    </div>
                             ) : (
                                    <div className="flex flex-col gap-3">
-
                                           {cart.map((item: any) => {
-
-                                                 const itemTotal =
-                                                        item.price * item.quantity;
-
+                                                 const itemTotal = item.price * item.quantity;
                                                  return (
                                                         <div key={item._id}
                                                                className=" rounded-2xl bg-white p-3 shadow-sm"
                                                         >
-
                                                                {/* Top */}
                                                                <div className="flex gap-3">
 
@@ -129,21 +124,16 @@ const Cart = ({ cartProps }) => {
                                                         </div>
                                                  );
                                           })}
-
                                    </div>
                             )}
-
                      </main>
 
                      {/* Bottom Order Section */}
                      {cart.length > 0 && (
-                            <div
-                                   className=" fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white px-4 pb-4 pt-3 shadow-[0_-5px_20px_rgba(0,0,0,0.08)]"
+                            <div className=" fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white px-4 pb-4 pt-3 shadow-[0_-5px_20px_rgba(0,0,0,0.08)]"
                             >
-
                                    {/* Total Row */}
                                    <div className="mb-3 flex items-center justify-between">
-
                                           <div>
                                                  <p className="text-[14px] text-gray-500">
                                                         Total

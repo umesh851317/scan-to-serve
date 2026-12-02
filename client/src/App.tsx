@@ -1,27 +1,27 @@
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import Auth from "./pages/Auth";
-import Admin from "./pages/Admin";
+
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
-import { useAuth } from "./context/AuthContext";
-import ConfirmTable from "./pages/customer/ConfirmTable";
-import CustomerHome from "./pages/customer/CustomerHome";
 import ProtectCustomerRoute from "./components/ProtectedRoute/ProtectCustomerRoute";
+import { useAuth } from "./context/AuthContext";
 import { CustomerProvider } from "./context/CustomerContext";
-import Kitchen from "./pages/Kitchen";
-import { LoaderIcon } from "lucide-react";
+import PageLoader from "./Ui/Loader/PageLoader";
+
+// Lazy-loaded pages
+const Home = lazy(() => import("./pages/Home"));
+const Auth = lazy(() => import("./pages/Auth"));                                    // authentication page 
+const Admin = lazy(() => import("./pages/Admin"));                                  // Admin page
+const Kitchen = lazy(() => import("./pages/Kitchen"));                              // kitchen pages
+const ConfirmTable = lazy(() => import("./pages/customer/ConfirmTable"));           // for join table session
+const CustomerHome = lazy(() => import("./pages/customer/CustomerHome"));           // customer Home Page
 
 function App() {
   const { isAuthenticated, loading, authUser } = useAuth();
   if (loading) {
-    return (
-      <main className="h-full flex items-center justify-center">
-        <LoaderIcon size={30} className="animate-spin"></LoaderIcon>
-      </main>
-    )
+    return <PageLoader />;
   }
   return (
-    <>
+    <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -75,7 +75,7 @@ function App() {
           }
         />
       </Routes>
-    </>
+    </Suspense>
   );
 }
 

@@ -55,6 +55,11 @@ const OrderDetailsSchema = new mongoose.Schema({
               enum: ["Pending", "Preparing", "Ready", "Served", "Cancel", "Completed"],
               default: "Pending",
        },
+       customerReceived: {
+              type: String,
+              enum: ["Pending", "Yes", "NotYet"],
+              default: "Pending"
+       },
        description: {
               type: String,
        },

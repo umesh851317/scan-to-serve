@@ -6,7 +6,7 @@ import { usePopup } from "../context/Popup";
 import PopUpMsg from "../components/popUpMsg/PopUpMsg";
 
 export default function Auth() {
-       const {showPopUp} = usePopup();
+       const { showPopUp } = usePopup();
        const [isRegister, setIsRegister] = useState(false);
 
        return (
@@ -43,9 +43,7 @@ export default function Auth() {
 
                             {/* Form */}
                             {isRegister ? (
-                                   <Register
-                                          setIsRegister={setIsRegister}
-                                   />
+                                   <Register setIsRegister={setIsRegister} />
                             ) : (
                                    <Login />
                             )}

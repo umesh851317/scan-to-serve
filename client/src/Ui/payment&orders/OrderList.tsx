@@ -1,10 +1,10 @@
 import axios from "axios";
 import { Check, Loader } from "lucide-react";
-import { useState } from "react";
+import React, { useState } from "react";
 import { usePopup } from "../../context/Popup";
 const OrderList = ({ ordersListProps }) => {
        const { setPopup, setShowPopUp } = usePopup();
-       const { orders, sessionId, tableId, } = ordersListProps
+       const { orders, sessionId, tableId, setSessionOrders } = ordersListProps
        const [loading, setLoading] = useState(false)
        const [selectedOrders, setSelectedOrders] = useState([]);
        const toggleOrder = (orderId: any) => {
@@ -35,14 +35,23 @@ const OrderList = ({ ordersListProps }) => {
                             }
                      )
                      if (data.success) {
-                            setSelectedOrders([])
+                            setSessionOrders((previous: any[]) =>
+                                   previous.map((order: any) =>
+                                          selectOrderIds.includes(order._id)
+                                                 ? {
+                                                        ...order,
+                                                        paymentStatus: "PAID",
+                                                 }
+                                                 : order
+                                   )
+                            );
+                            setSelectedOrders([]);
                      }
                      setPopup({
                             msg: data.message,
                             bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
                      })
                      setShowPopUp(true)
-                     console.log(data)
               } catch (error) {
                      console.log("error", error);
               } finally {
@@ -87,7 +96,7 @@ const OrderList = ({ ordersListProps }) => {
                                           const isUnpaid = order.paymentStatus === "UNPAID";
                                           const isPaid = order.paymentStatus === "PAID";
                                           const isFailed = order.paymentStatus === "FAILED";
-
+                                          const customerNotReceived = order.customerReceived === "NotYet"
                                           const isSelected = selectedOrders.includes(order._id);
 
                                           const itemCount =
@@ -261,10 +270,8 @@ const OrderList = ({ ordersListProps }) => {
 
                             </div>
                      )}
-
               </section>
        );
-
 };
 
-export default OrderList;
+export default React.memo(OrderList);

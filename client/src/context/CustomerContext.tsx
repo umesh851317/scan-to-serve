@@ -1,6 +1,5 @@
 import axios from "axios";
 import { createContext, useContext, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 
 const CustomerContext = createContext(null);
 
@@ -8,13 +7,14 @@ export function CustomerProvider({ children }) {
        const [loading, setLoading] = useState(true);
        const [customerDetails, setCustomerDetails] = useState();
        const [cart, setCart] = useState([])
-       const [sessionActive,setSessionActive] = useState(true)
+       const [sessionActive, setSessionActive] = useState(true)
+       const [allOrders, setAllOrders] = useState([])
        const verifyCustomer = async () => {
               try {
                      setLoading(true);
                      const { data } = await axios.get(`${import.meta.env.VITE_API}/customer/fetchCustomerData/verifyCustomer`, {
                             withCredentials: true,
-                     })                     
+                     })
                      if (data.success) {
                             setCustomerDetails(data.response)  // customer and table details
                      } else {
@@ -80,11 +80,12 @@ export function CustomerProvider({ children }) {
        return (
               <CustomerContext.Provider
                      value={{
-                            verifyCustomer,sessionActive,
+                            verifyCustomer, sessionActive,
                             customerDetails,
                             loading,
                             cart, setCart,
-                            totalCartItems, increaseQty, decreaseQty
+                            totalCartItems, increaseQty, decreaseQty,
+                            allOrders, setAllOrders
                      }}
               >
                      {children}

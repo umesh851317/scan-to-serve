@@ -8,6 +8,7 @@ import PaymentType from "./PaymentType";
 import ReviewSelecedtOrders from "./ReviewSelecedtOrders";
 import axios from "axios";
 import { usePopup } from "../../../context/Popup";
+import { useCustomerAuth } from "../../../context/CustomerContext";
 declare global {
        interface Window {
               Razorpay: any;
@@ -15,16 +16,20 @@ declare global {
 }
 const CustomerBill = ({ CustomerBillProps }) => {
        const { setPopup, setShowPopUp } = usePopup();
-       const { orders = [], setCustomerCompo, } = CustomerBillProps;
+       const { setCustomerCompo } = CustomerBillProps;
+       const { allOrders, setAllOrders } = useCustomerAuth();
        const [selectedOrders, setSelectedOrders] = useState([]);
        const [paymentMethod, setPaymentMethod] = useState(null);
        const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
        const [paymentLoading, setPaymentLoading] = useState(false);
 
+       const orders = allOrders.filter(          // all active orders 
+              (order: any) => order.status !== "Cancel"
+       );
        const toggleOrder = (orderId: any) => {          // create array of selected orders id
               setSelectedOrders((prev: any) =>
                      prev.includes(orderId)
-                            ? prev.filter((id) => id !== orderId)
+                            ? prev.filter((id: any) => id !== orderId)
                             : [...prev, orderId]
               );
        };
@@ -74,6 +79,18 @@ const CustomerBill = ({ CustomerBillProps }) => {
                                           bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
                                    })
                                    setShowPopUp(true)
+                                   setAllOrders((previousOrder: any[]) =>
+                                          previousOrder.map((order: any) =>
+                                                 selectedOrders.includes(order._id)
+                                                        ? {
+                                                               ...order,
+                                                               paymentId: data.response.paymentId,
+                                                               paymentStatus: data.response.paymentStatus
+                                                        }
+                                                        : order
+                                          )
+                                   );
+                                   setSelectedOrders([])
                             } else {
                                    setPopup({
                                           msg: data.message,
@@ -113,7 +130,6 @@ const CustomerBill = ({ CustomerBillProps }) => {
                      }, 2500)
               }
        };
-
        return (
               <div className="min-h-full w-full bg-gray-50 pb-24">
 

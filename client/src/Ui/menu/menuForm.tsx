@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Upload, X } from "lucide-react";
+import { Link, Upload, X, XIcon } from "lucide-react";
 import { usePopup } from "../../context/Popup";
 import axios from "axios";
 
@@ -13,7 +13,7 @@ interface FormData {
 }
 
 const MenuForm = ({ menuData }: any) => {
-       const { setShowMenuForm, menuID, setMenuItemes } = menuData;
+       const { setShowMenuForm, menuID, setMenuItemes, setMenuID } = menuData;
        const { setPopup, setShowPopUp } = usePopup();
        const [imageType, setImageType] = useState<"url" | "upload">("url");
 
@@ -63,13 +63,12 @@ const MenuForm = ({ menuData }: any) => {
                      // ADD TABLE
                      if (!menuID) {
                             const { data } = await axios.post(
-                                   `http://localhost:8000/api/menu/`,
+                                   `${import.meta.env.VITE_API}/api/menu/`,
                                    formData,
                                    {
                                           withCredentials: true
                                    }
                             );
-                            console.log("54", data);
 
                             if (data.success) {
                                    setPopup({
@@ -84,14 +83,12 @@ const MenuForm = ({ menuData }: any) => {
                      // EDIT TABLE
                      else {
                             const { data } = await axios.patch(
-                                   `http://localhost:8000/api/menu/${menuID._id}`,
+                                   `${import.meta.env.VITE_API}/api/menu/${menuID._id}`,
                                    formData,
                                    {
                                           withCredentials: true,
                                    }
                             );
-
-                            console.log("EDIT response:", data);
 
                             if (data.success) {
                                    setPopup({
@@ -136,23 +133,62 @@ const MenuForm = ({ menuData }: any) => {
                             isVeg: menuID.isVeg
                      });
               }
-              console.log(formData);
-
        }, [menuID])
+       useEffect(() => {
+              if (menuID && typeof menuID === "object") {
+                     // Edit mode: load existing menu data
+                     setFormData({
+                            name: menuID.name || "",
+                            description: menuID.description || "",
+                            price: menuID.price ?? "",
+                            category: menuID.category || "",
+                            image: menuID.image || "",
+                            isVeg: menuID.isVeg ?? true,
+                     });
+
+                     setPreview(menuID.image || "");
+              } else {
+                     // Add mode: reset all fields
+                     setFormData({
+                            name: "",
+                            description: "",
+                            price: "",
+                            category: "",
+                            image: "",
+                            isVeg: true,
+                     });
+
+                     setPreview("");
+              }
+       }, [menuID]);
        return (
-              <div className="w-full bg-[#171717] text-white p-6">
+              <div className="w-full text-white p-6">
                      {/* Form Card */}
                      <div className="max-w-5xl mx-auto bg-[#202020] border border-[#303030] rounded-2xl p-6">
                             <form onSubmit={handleSubmit}>
                                    {/* Basic Information */}
                                    <div className="mb-8">
-                                          <h1 className="text-2xl font-semibold">
-                                                 Add Menu Item
-                                          </h1>
+                                          <div className="flex justify-between">
+                                                 <div>
+                                                        <h1 className="text-2xl font-semibold">
+                                                               Add Menu Item
+                                                        </h1>
 
-                                          <p className="text-sm text-gray-400 mt-1">
-                                                 Add a new food item to your restaurant menu
-                                          </p>
+                                                        <p className="text-sm text-gray-400 mt-1">
+                                                               Add a new food item to your restaurant menu
+                                                        </p>
+                                                 </div>
+                                                 <div>
+                                                        <button
+                                                               onClick={() => {
+                                                                      setShowMenuForm(false)
+                                                                      setMenuID(null);
+                                                               }}
+                                                        >
+                                                               <XIcon size={30} />
+                                                        </button>
+                                                 </div>
+                                          </div>
 
                                           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
 
@@ -225,7 +261,7 @@ const MenuForm = ({ menuData }: any) => {
                                                         </label>
 
                                                         <select
-                                                               name="isveg"
+                                                               name="isVeg"
                                                                value={String(formData.isVeg)}
                                                                onChange={handleChange}
                                                                required
@@ -371,7 +407,10 @@ const MenuForm = ({ menuData }: any) => {
                                    {/* Buttons */}
                                    <div className="flex justify-end gap-3 mt-6">
                                           <button
-                                                 onClick={() => setShowMenuForm(false)}
+                                                 onClick={() => {
+                                                        setShowMenuForm(false)
+                                                        setMenuID(null);
+                                                 }}
                                                  type="button"
                                                  className="px-5 py-3 rounded-lg border border-[#3a3a3a] text-gray-300 hover:bg-[#292929] transition"
                                           >
@@ -382,7 +421,7 @@ const MenuForm = ({ menuData }: any) => {
                                                  type="submit"
                                                  className="px-6 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-medium transition"
                                           >
-                                                 Add Menu
+                                                 {menuID ? "Edit menu" : "Add Menu"}
                                           </button>
                                    </div>
                             </form>

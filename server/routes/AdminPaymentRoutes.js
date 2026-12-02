@@ -3,11 +3,13 @@ const {
        GetTableSessionDetails,
        handleAcceptRequestCashPayment,
        handleCreateCashPaymentByAdmin,
-       handleEndTableSessionByAdmin
+       handleEndTableSessionByAdmin,
+       handlePaymentRequest
 } = require("../controllers/adminPayment");
 
 const AdminPaymentRoutes = express.Router({ mergeParams: true });
 
+AdminPaymentRoutes.get("/", handlePaymentRequest)
 AdminPaymentRoutes.get("/:sessionId", GetTableSessionDetails)
 AdminPaymentRoutes.patch("/:cashPaymentId", handleAcceptRequestCashPayment)
 AdminPaymentRoutes.post("/:sessionId", handleCreateCashPaymentByAdmin)

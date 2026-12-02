@@ -6,7 +6,6 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
        const [authUser, setAuthUser] = useState(null);
        const [loading, setLoading] = useState(true);
-
        const checkAuth = async () => {    // function for get user data 
               try {
                      const { data } = await axios.get(`${import.meta.env.VITE_API}/auth`, {

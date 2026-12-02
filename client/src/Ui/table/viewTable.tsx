@@ -21,7 +21,9 @@ const ViewTable = ({ tableData }) => {
               }
        }
        useEffect(() => {
-              fetchTableData()
+              if (viewTable.isOccupied) {
+                     fetchTableData()
+              }
        }, [])
        return (
               <div className="bg-[#262626] h-[85%] w-full max-w-4xl rounded-3xl border border-[#333] max-h-[90vh] overflow-y-auto scrollbar-hide">

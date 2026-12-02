@@ -36,17 +36,11 @@ const Header = () => {
 
               } catch (error) {
                      console.log(error);
-
                      setPopup({
                             msg: "Failed to get restaurant status",
                             bgColor: "bg-red-500",
                      });
-
                      setShowPopUp(true);
-
-                     setTimeout(() => {
-                            setShowPopUp(false);
-                     }, 2500);
               }
        };
 
@@ -181,11 +175,11 @@ const Header = () => {
 
                                    <div className="flex flex-col items-start">
                                           <h1 className="text-md text-[#f5f5f5] font-semibold tracking-wide">
-                                                 {userData?.name }
+                                                 {userData?.name}
                                           </h1>
 
                                           <p className="text-xs text-[#ababab] font-medium">
-                                                 {userData?.role }
+                                                 {userData?.role}
                                           </p>
                                    </div>
 

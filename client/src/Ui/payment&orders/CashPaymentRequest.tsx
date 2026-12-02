@@ -2,7 +2,8 @@ import axios from "axios";
 import { Banknote, CheckCircle2, Loader } from "lucide-react";
 import { useState } from "react";
 import { usePopup } from "../../context/Popup";
-const CashPaymentRequest = ({ request }) => {
+const CashPaymentRequest = ({ CashPaymentRequestProps }) => {
+       const { request, setCashRequest, setPaymentRequest, setSessionOrders } = CashPaymentRequestProps
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false)
        const acceptCash = async (requestId: any) => {
@@ -20,6 +21,23 @@ const CashPaymentRequest = ({ request }) => {
                                    bgColor: data.success ? ("bg-green-500") : ("bg-red-500")
                             })
                             setShowPopUp(true)
+                            // Remove accepted payment request
+                            setPaymentRequest((prev: any[]) =>
+                                   prev.filter((request) => request._id !== requestId)
+                            );
+                            setCashRequest((prev: any[]) =>
+                                   prev.filter((request) => request._id !== requestId)
+                            );
+                            setSessionOrders((previous: any) =>
+                                   previous.map((order: any) => {
+                                          const isPaid = request.orderDetails.some(
+                                                 (detail: any) => String(detail.orderId) === String(order._id)
+                                          );
+                                          return isPaid
+                                                 ? { ...order, paymentStatus: "PAID" }
+                                                 : order;
+                                   })
+                            );
                      } else {
                             setPopup({
                                    msg: data.message,

@@ -127,18 +127,6 @@ const Profile = () => {
                                                  );
 
                                           })}
-
-                                          {/* LOGOUT */}
-                                          <button
-                                                 className="flex items-center gap-3 px-4 py-4 rounded-xl font-medium bg-red-500 hover:bg-red-600 transition text-white"
-                                          >
-
-                                                 <LogOut size={20} />
-
-                                                 Logout
-
-                                          </button>
-
                                    </div>
 
                             </div>

@@ -1,5 +1,7 @@
+import React from "react";
+
 const TableList = ({ tableListProps }) => {
-       const { tables, selectedTable, setSelectedTable, cashRequest } = tableListProps
+       const { tables, selectedTable, setSelectedTable, paymentRequest, setCashRequest } = tableListProps
        return (
               <aside className="w-70 shrink-0 border-r border-gray-700 bg-[#252525]">
                      {/* Header */}
@@ -29,7 +31,13 @@ const TableList = ({ tableListProps }) => {
                                                  <button
                                                         key={table._id}
                                                         type="button"
-                                                        onClick={() => setSelectedTable(table)}
+                                                        onClick={() => {
+                                                               setSelectedTable(table)
+                                                               const requests = paymentRequest.filter(
+                                                                      (payment: any) => payment.tableId === table._id
+                                                               );
+                                                               setCashRequest(requests);
+                                                        }}
                                                         className={`mb-2 w-full rounded-xl p-3 text-left transition ${isSelected
                                                                ? "bg-orange-500/15 ring-1 ring-orange-500"
                                                                : "bg-[#303030] hover:bg-[#383838]"
@@ -84,15 +92,18 @@ const TableList = ({ tableListProps }) => {
 
                                                         </div>
 
-                                                        {/* Payment request indicator
-                                                        {table.hasCashRequest == cashRequest?.tableId && (
-                                                               <div className="mt-3 flex items-center gap-2">
-                                                                      <span className="h-2 w-2 rounded-full bg-yellow-400" />
-                                                                      <span className="text-xs font-medium text-yellow-400">
-                                                                             Cash payment request
-                                                                      </span>
-                                                               </div>
-                                                        )} */}
+
+                                                        {/* Payment request indicator */}
+                                                        {paymentRequest?.some(
+                                                               (payment: any) => payment.tableId === table._id
+                                                        ) && (
+                                                                      <div className="mt-3 flex items-center gap-2">
+                                                                             <span className="h-2 w-2 rounded-full bg-yellow-400 animate-pulse" />
+                                                                             <span className="text-xs font-medium text-yellow-400">
+                                                                                    Cash payment request
+                                                                             </span>
+                                                                      </div>
+                                                               )}
 
                                                  </button>
                                           );
@@ -105,4 +116,4 @@ const TableList = ({ tableListProps }) => {
        );
 };
 
-export default TableList;
+export default React.memo(TableList);

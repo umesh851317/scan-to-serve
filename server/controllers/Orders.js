@@ -39,9 +39,30 @@ async function handleCreateOrder(req, res) {
                      message: "Order not  created....."
               })
        }
+       // for real time updates
+       const io = req.app.get("io");
+       const room = String(restaurantId)
+       const orderData = {
+              ...order.toObject(),
+              orderTotal: order.orders.reduce((total, item) => {
+                     return total + item.price * item.quantity;
+              }, 0),
+       };
+       io.to(room).emit("new-Order", {
+              message: "new order received!",
+              newOrder: orderData,
+              sessionId: sessionId
+       });
+       const newOrder = {
+              ...order.toObject(),
+              totalAmount: order.orders.reduce((total, item) => {
+                     return total + item.price * item.quantity;
+              }, 0),
+       };
        return res.json({
               success: true,
-              message: "Order placed Succefully....."
+              message: "Order placed Succefully.....",
+              orderData: newOrder
        })
 }
 
@@ -55,7 +76,6 @@ async function handleGetAllSessionOrders(req, res) {
        }
        const sessionDetails = await OrderDetails.find({ sessionId: sessionId })
        const ordersWithTotal = sessionDetails.map((order) => {
-
               const totalAmount = order.orders.reduce((total, item) => {
                      return total + (item.price * item.quantity);
               }, 0);
@@ -81,8 +101,8 @@ async function handleGetAllSessionOrders(req, res) {
 }
 
 async function handleCancelOrderByCustomer(req, res) {
-       const { sessionId, OrderId } = req.params;
-       const { customerId } = req.customerDetails
+       const { OrderId } = req.params;
+       const { customerId, restaurantId } = req.customerDetails
        const order = await OrderDetails.findById({ _id: OrderId })
        if (order.paymentStatus == "PAID") {
               return res.json({
@@ -112,8 +132,18 @@ async function handleCancelOrderByCustomer(req, res) {
               { returnDocument: "after" }
        );
 
+       // for real time updates
+       const io = req.app.get("io");
+       const room = String(restaurantId)
+
+       io.to(room).emit("cancel-Order", {
+              sessionId: order.sessionId,
+              orderId: OrderId,
+              message: "Order Cancel By Customer...."
+       });
+
        return res.json({
-              sessionId, OrderId,
+               OrderId,
               success: true,
               message: "Order cancel Succefully....."
        })
@@ -122,7 +152,7 @@ async function handleCancelOrderByCustomer(req, res) {
 async function handleupdateOrderByCustomer(req, res) {
        const { OrderId } = req.params;
        const { ordersDetails } = req.body;
-       const { customerId } = req.customerDetails
+       const { customerId, restaurantId, sessionId } = req.customerDetails
        const order = await OrderDetails.findById(OrderId);
 
        if (!order) {
@@ -147,20 +177,88 @@ async function handleupdateOrderByCustomer(req, res) {
 
        ordersDetails.forEach((updatedItem) => {
               const item = order.orders.find(
-                     (orderItem) =>
-                            orderItem.menuId.toString() === updatedItem.menuId.toString()
+                     (orderItem) => orderItem._id.toString() === updatedItem.id.toString()
               );
 
               if (item) {
                      item.quantity = updatedItem.quantity;
               }
        });
+
+       // Calculate updated total amount
+       const totalAmount = order.orders.reduce((total, item) => {
+              return total + (item.price * item.quantity);
+       }, 0);
+
        order.save()
 
+       // for real time updates
+       const io = req.app.get("io");
+       const room = String(restaurantId)
+
+       io.to(room).emit("update-Order", {
+              sessionId: sessionId,
+              orderId: OrderId,
+              updateItem: ordersDetails,
+              totalAmount,
+              message: "Order Details updated successfully"
+       });
+
        return res.json({
-              order, OrderId,
+              order, OrderId, ordersDetails,
               success: true,
               message: "Order Update Succefully....."
+       })
+}
+
+async function handleCustomerReceive(req, res) {
+       const { OrderId } = req.params;
+       const { customerReceived } = req.body;
+       const { restaurantId, sessionId } = req.customerDetails
+       if (!OrderId) {
+              return res.json({
+                     success: false,
+                     message: "OrderId not found...."
+              });
+       }
+
+       const isOrderExist = await OrderDetails.findById(OrderId)
+
+       if (!isOrderExist) {
+              return res.json({
+                     success: false,
+                     message: "Order not found...."
+              });
+       }
+
+       customerReceived ?
+              (isOrderExist.customerReceived = "Yes") :
+              (
+                     isOrderExist.customerReceived = "NotYet",
+                     isOrderExist.status = "Ready"
+              )
+       isOrderExist.save();
+
+       // for real time updates
+       const io = req.app.get("io");
+       if (!customerReceived) {
+              const room = String(restaurantId);
+
+              io.to(room).emit("customer-not-received", {
+                     sessionId,
+                     orderId: OrderId,
+                     tableNumber: isOrderExist.tableNumber,
+                     customerName: isOrderExist.customerName,
+                     status: isOrderExist.status,
+                     message: `${isOrderExist.customerName} has not received their order at table ${isOrderExist.tableNumber}.`
+              });
+       }
+
+       return res.json({
+              status: isOrderExist.status,
+              customerReceived: isOrderExist.customerReceived,
+              success: true,
+              message: "request Succefully...."
        })
 }
 
@@ -168,5 +266,6 @@ module.exports = {
        handleCreateOrder,
        handleGetAllSessionOrders,
        handleCancelOrderByCustomer,
-       handleupdateOrderByCustomer
+       handleupdateOrderByCustomer,
+       handleCustomerReceive
 }

@@ -290,49 +290,71 @@ const AdminInfo = ({ userDetails }: any) => {
 
                             {/* PASSWORD FORM */}
                             <form onSubmit={handlePasswordSubmit}>
-                                   <div className="grid grid-cols-2 gap-6">
-                                          {/* CURRENT PASSWORD */}
-                                          <div>
+                                   <div className="flex flex-col gap-6">
+                                          {/* EMAIL */}
+                                          <div className="">
                                                  <label className="text-[#ababab] text-sm">
-                                                        Current Password
+                                                        Email Address
                                                  </label>
 
                                                  <input
-                                                        type="password"
-                                                        name="oldPassword"
+                                                        type="email"
+                                                        name="email"
                                                         required={true}
-                                                        value={passwordData.oldPassword}
-                                                        onChange={handlePasswordChange}
-                                                        autoComplete="current-password"
-                                                        disabled={!isEditPass}
-                                                        placeholder="Enter current password"
-                                                        className={`w-full mt-2 px-4 py-4 rounded-xl outline-none border transition ${isEditPass
+                                                        autoComplete="email"
+                                                        value={formData.email}
+                                                        onChange={handleChange}
+                                                        disabled={!true}
+                                                        className={`w-full mt-2 px-4 py-4 rounded-xl outline-none border transition ${isEditing
                                                                ? "bg-[#121212] text-white border-transparent focus:border-yellow-400"
                                                                : "bg-[#2a2a2a] text-[#ababab] border-[#2a2a2a] cursor-not-allowed"
                                                                }`}
                                                  />
                                           </div>
+                                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                 {/* CURRENT PASSWORD */}
+                                                 <div>
+                                                        <label className="text-[#ababab] text-sm">
+                                                               Current Password
+                                                        </label>
 
-                                          {/* NEW PASSWORD */}
-                                          <div>
-                                                 <label className="text-[#ababab] text-sm">
-                                                        New Password
-                                                 </label>
+                                                        <input
+                                                               type="password"
+                                                               name="oldPassword"
+                                                               required={true}
+                                                               value={passwordData.oldPassword}
+                                                               onChange={handlePasswordChange}
+                                                               autoComplete="current-password"
+                                                               disabled={!isEditPass}
+                                                               placeholder="Enter current password"
+                                                               className={`w-full mt-2 px-4 py-4 rounded-xl outline-none border transition ${isEditPass
+                                                                      ? "bg-[#121212] text-white border-transparent focus:border-yellow-400"
+                                                                      : "bg-[#2a2a2a] text-[#ababab] border-[#2a2a2a] cursor-not-allowed"
+                                                                      }`}
+                                                        />
+                                                 </div>
 
-                                                 <input
-                                                        type="password"
-                                                        name="newPassword"
-                                                        required={true}
-                                                        value={passwordData.newPassword}
-                                                        onChange={handlePasswordChange}
-                                                        autoComplete="new-password"
-                                                        disabled={!isEditPass}
-                                                        placeholder="Enter new password"
-                                                        className={`w-full mt-2 px-4 py-4 rounded-xl outline-none border transition ${isEditPass
-                                                               ? "bg-[#121212] text-white border-transparent focus:border-yellow-400"
-                                                               : "bg-[#2a2a2a] text-[#ababab] border-[#2a2a2a] cursor-not-allowed"
-                                                               }`}
-                                                 />
+                                                 {/* NEW PASSWORD */}
+                                                 <div>
+                                                        <label className="text-[#ababab] text-sm">
+                                                               New Password
+                                                        </label>
+
+                                                        <input
+                                                               type="password"
+                                                               name="newPassword"
+                                                               required={true}
+                                                               value={passwordData.newPassword}
+                                                               onChange={handlePasswordChange}
+                                                               autoComplete="new-password"
+                                                               disabled={!isEditPass}
+                                                               placeholder="Enter new password"
+                                                               className={`w-full mt-2 px-4 py-4 rounded-xl outline-none border transition ${isEditPass
+                                                                      ? "bg-[#121212] text-white border-transparent focus:border-yellow-400"
+                                                                      : "bg-[#2a2a2a] text-[#ababab] border-[#2a2a2a] cursor-not-allowed"
+                                                                      }`}
+                                                        />
+                                                 </div>
                                           </div>
                                    </div>
 

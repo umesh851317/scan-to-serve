@@ -1,20 +1,45 @@
-import { CheckCircle2, ChefHat, Pencil, XCircle } from 'lucide-react';
+import { CheckCircle2, ChefHat, Clock, Pencil, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import CancelOrderPopUP from './CancelOrderPopUP';
 import EditOrderPopUP from './EditOrderPopUP';
 import { useCustomerAuth } from '../../context/CustomerContext';
+import axios from 'axios';
 
 const OrderItemCard = ({ orderprops }) => {
-       const { customerDetails } = useCustomerAuth()
+       const { customerDetails, setAllOrders } = useCustomerAuth()
        const { order, expanded } = orderprops
        const isPending = order.status === "Pending";
        const isPreparing = order.status === "Preparing";
        const isReady = order.status === "Ready";
-       const isServed = order.status === "Served";
+       const isPaid = order.paymentStatus === "PAID" || order.paymentStatus === "PENDING";
        const isOrderByYou = order.customerId === customerDetails.customerId
        // const isCancel = order.status === "Cancel";
        const [cancelOrderPopUP, setCancelOrderPopUP] = useState(null);
        const [editOrderPopUP, setEditOrderPopUP] = useState(null);
+
+       const handleOrderReceived = async (OrderId: any, customerReceived: boolean) => {
+              try {
+                     const { data } = await axios.patch(
+                            `${import.meta.env.VITE_API}/customer/Order/isCustomerReceive/${OrderId}`,
+                            { customerReceived },
+                            { withCredentials: true }
+                     );
+                     if (data.success) {
+                            setAllOrders((prevOrders: any) =>
+                                   prevOrders.map((order: any) =>
+                                          order._id === OrderId
+                                                 ? {
+                                                        ...order,
+                                                        status: data.status,
+                                                        customerReceived: data.customerReceived
+                                                 }
+                                                 : order
+                                   ))
+                     }
+              } catch (error) {
+                     console.log(error)
+              }
+       }
        return (
               <div className="w-full overflow-hidden rounded-2xl bg-white shadow-sm ">
                      {
@@ -76,7 +101,7 @@ const OrderItemCard = ({ orderprops }) => {
                      {/* ================= ACTIONS ================= */}
 
                      {/* PENDING */}
-                     {isPending && isOrderByYou && (
+                     {isPending && isOrderByYou && !isPaid && (
                             <div className="flex gap-3 m-1">
                                    {/* Edit */}
                                    <button onClick={() => { setEditOrderPopUP(order) }}
@@ -154,59 +179,69 @@ const OrderItemCard = ({ orderprops }) => {
                             </div>
                      )}
 
-                     {
-                            isServed && (
-                                   <div className="m-1 rounded-xl bg-purple-50 p-3">
 
-                                          {/* Acknowledgement */}
-                                          <div className="mb-3">
-                                                 <p className="text-[14px] font-bold text-purple-700">
-                                                        Did you receive your order?
-                                                 </p>
-
-                                                 <p className="mt-1 text-[12px] text-purple-500">
-                                                        Please confirm whether your order has been
-                                                        served at your table.
-                                                 </p>
-                                          </div>
-
-                                          {/* Actions */}
-                                          <div className="flex gap-3">
-
-                                                 {/* Not received */}
-                                                 <button
-                                                        onClick={() => {
-                                                               console.log(
-                                                                      "Order not received",
-                                                                      order._id
-                                                               );
-                                                        }}
-                                                        className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-purple-500 bg-white text-[14px] font-semibold text-purple-600 transition active:scale-95"
-                                                 >
-                                                        Not Yet
-                                                 </button>
-
-                                                 {/* Received */}
-                                                 <button
-                                                        onClick={() => {
-                                                               console.log(
-                                                                      "Order received",
-                                                                      order._id
-                                                               );
-
-                                                               // Call API here
-                                                               // acknowledgeOrder(order._id)
-                                                        }}
-                                                        className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 text-[14px] font-semibold text-white transition active:scale-95"
-                                                 >
-                                                        <CheckCircle2 size={17} />
-                                                        Yes, Received
-                                                 </button>
-
-                                          </div>
+                     {order.customerReceived === "Pending" && order.status === "Served" && (
+                            <div className="m-1 rounded-xl bg-purple-50 p-3">
+                                   <div className="mb-3">
+                                          <p className="text-[14px] font-bold text-purple-700">
+                                                 Did you receive your order?
+                                          </p>
+                                          <p className="mt-1 text-[12px] text-purple-500">
+                                                 Please confirm whether your order has been served at your table.
+                                          </p>
                                    </div>
-                            )
-                     }
+
+                                   <div className="flex gap-3">
+                                          <button
+                                                 onClick={() => handleOrderReceived(order._id, false)}
+                                                 className="flex h-11 flex-1 items-center justify-center rounded-xl border border-purple-500 bg-white text-[14px] font-semibold text-purple-600"
+                                          >
+                                                 Not Yet
+                                          </button>
+
+                                          <button
+                                                 onClick={() => handleOrderReceived(order._id, true)}
+                                                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 text-[14px] font-semibold text-white"
+                                          >
+                                                 <CheckCircle2 size={17} />
+                                                 Yes, Received
+                                          </button>
+                                   </div>
+                            </div>
+                     )}
+
+                     {/* Customer received order */}
+                     {order.customerReceived === "Yes" && (
+                            <div className="m-1 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-3">
+                                   <CheckCircle2 className="shrink-0 text-green-600" size={24} />
+
+                                   <div>
+                                          <p className="text-[14px] font-bold text-green-700">
+                                                 Order Received Successfully!
+                                          </p>
+                                          <p className="mt-1 text-[12px] text-green-600">
+                                                 Thank you for confirming. Enjoy your meal!
+                                          </p>
+                                   </div>
+                            </div>
+                     )}
+
+                     {/* Customer has not received order */}
+                     {order.customerReceived === "NotYet" && (
+                            <div className="m-1 flex items-start gap-3 rounded-xl border border-orange-600 bg-orange-50 p-3">
+                                   <Clock className="mt-1 shrink-0 text-orange-600" size={24} />
+
+                                   <div>
+                                          <p className="text-[14px] font-bold text-orange-700">
+                                                 Waiting for Your Order?
+                                          </p>
+                                          <p className="mt-1 text-[12px] text-orange-600">
+                                                 We have notified the restaurant. They will check your order shortly.
+                                          </p>
+                                   </div>
+                            </div>
+                     )}
+
               </div>
        );
 }

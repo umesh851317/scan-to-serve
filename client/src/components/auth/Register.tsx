@@ -100,6 +100,7 @@ export default function Register({ setIsRegister }) {
                             type="password"
                             name="password"
                             placeholder="Password"
+                            autoComplete="password"
                             value={formData.password}
                             onChange={handleChange}
                             className="w-full p-3 rounded-lg bg-[#2a2a2a] text-white outline-none border border-gray-700 focus:border-yellow-400"

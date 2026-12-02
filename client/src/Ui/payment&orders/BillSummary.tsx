@@ -1,15 +1,16 @@
+import React from "react";
+
 const BillSummary = ({ billSummaryProps }) => {
-       const { totalTableAmount, paidAmount, pendingAmount, remainingAmount,tableNumber } = billSummaryProps
+       const { totalTableAmount, paidAmount, pendingAmount, remainingAmount, tableNumber } = billSummaryProps
        return (
               <div className="rounded-2xl bg-[#292929] p-4 w-full">
 
                      <div className="mb-2 flex justify-between text-lg font-semibold text-gray-300">
                             <p>Bill Summary</p>
-                            <span>Table { tableNumber}</span>
+                            <span>Table {tableNumber}</span>
                      </div>
 
                      <div className="space-y-3">
-
                             <div className="flex justify-between">
                                    <span className="text-sm text-gray-500">
                                           Total Table Amount
@@ -62,4 +63,4 @@ const BillSummary = ({ billSummaryProps }) => {
        );
 };
 
-export default BillSummary;
+export default React.memo(BillSummary);

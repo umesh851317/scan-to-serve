@@ -116,6 +116,17 @@ async function handleJoinTable(req, res) {
               maxAge: 1 * 2 * 60 * 60 * 1000
        })
 
+       // for real time updates
+       const io = req.app.get("io");
+       const room = String(tableData.restaurantId)
+       const response = {
+              message: `${newMember.name} joined Table ${tableData.tableNumber}`,
+              table: tableData,
+              member: newMember,
+              sessionId: tableSession._id,
+       }
+       io.to(room).emit("joined-Table", response);
+
        return res.json({
               success: true,
               message: "join table succefully....",
@@ -132,7 +143,7 @@ async function handleVerifyCustomer(req, res) {
                      message: "customer token is not recieve...",
               });
        }
-       if (!isCurrentSessionActive.isSessionActive) {              
+       if (!isCurrentSessionActive.isSessionActive) {
               return res.json({
                      success: false,
                      isSessionActive: isCurrentSessionActive.isSessionActive,
@@ -200,7 +211,7 @@ async function HandleEndSession(req, res) {
               });
 
               if (!session) {
-                     return res.status(404).json({
+                     return res.json({
                             success: false,
                             message: "Active table session not found",
                      });
@@ -224,7 +235,7 @@ async function HandleEndSession(req, res) {
 
               //  Check order readiness
               const notReadyOrders = activeOrders.filter(
-                     (order) => order.status !== "Ready"
+                     (order) => order.status !== "Ready" && order.status !== "Served"
               );
 
               //  Prevent ending session if any order is unpaid
@@ -252,7 +263,7 @@ async function HandleEndSession(req, res) {
               }
 
               //  End the session
-              session.isActive = false;
+              session.isSessionActive = false;
               session.endedAt = new Date();
               await session.save();
 
@@ -281,6 +292,12 @@ async function HandleEndSession(req, res) {
                      httpOnly: false,
                      secure: true,
                      sameSite: "none",
+              });
+              // for real time updates
+              const io = req.app.get("io");
+              const room = String(restaurantId)
+              io.to(room).emit("end-sessionByCustomer", {
+                     sessionId: sessionId
               });
               return res.status(200).json({
                      success: true,
@@ -320,4 +337,4 @@ async function clearSession(req, res) {
               });
        }
 };
-module.exports = { getTableStatus, handleJoinTable, GetMenu, handleVerifyCustomer, HandleEndSession ,clearSession}
+module.exports = { getTableStatus, handleJoinTable, GetMenu, handleVerifyCustomer, HandleEndSession, clearSession }

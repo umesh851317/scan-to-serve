@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const PopUpContext = createContext(null);
 export function Popup({ children }) {
@@ -7,7 +7,17 @@ export function Popup({ children }) {
     msg: "",
     bgColor: ""
   })
-
+  useEffect(() => {
+    if (showPopUp) {
+      setTimeout(() => {
+        setShowPopUp(false);
+        setPopup({
+          msg: "",
+          bgColor: "",
+        });
+      }, 2500);
+    }
+  }, [showPopUp])
   return (
     <PopUpContext.Provider
       value={{ popUpMsg, setPopup, showPopUp, setShowPopUp }}
