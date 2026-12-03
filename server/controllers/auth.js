@@ -97,7 +97,7 @@ async function handleSignIn(req, res) {
        res.cookie("token", token, {
               httpOnly: true,      // prevents JavaScript running in the browser
               secure: process.env.NODE_ENV === "production",   // Only send this cookie over HTTPS.
-              sameSite: "lax",     // This helps protect against CSRF (Cross-Site Request Forgery) attacks.
+              sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",     // This helps protect against CSRF (Cross-Site Request Forgery) attacks.
               maxAge: 1 * 8 * 60 * 60 * 1000,   // The cookie expires after 1 days.(3,600,000ms)
               // maxAge: 1 * 24 * 60 * 60 * 1000,   // The cookie expires after 1 days.(86,400,000ms)
        });
