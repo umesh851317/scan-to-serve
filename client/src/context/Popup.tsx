@@ -1,9 +1,34 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext, useContext, useEffect, useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction
+} from "react";
 
-const PopUpContext = createContext(null);
-export function Popup({ children }) {
+// Popup message type
+interface PopupMessage {
+  msg: string;
+  bgColor: string;
+}
+
+// Context type
+interface PopupContextType {
+  popUpMsg: PopupMessage;
+  setPopup: Dispatch<SetStateAction<PopupMessage>>;
+  showPopUp: boolean;
+  setShowPopUp: Dispatch<SetStateAction<boolean>>;
+}
+
+// Provider props
+interface PopupProviderProps {
+  children: ReactNode;
+}
+
+const PopUpContext = createContext<PopupContextType | null>(null);
+
+export function Popup({ children }: PopupProviderProps) {
   const [showPopUp, setShowPopUp] = useState(false)
-  const [popUpMsg, setPopup] = useState({
+  const [popUpMsg, setPopup] = useState<PopupMessage>({
     msg: "",
     bgColor: ""
   })
@@ -27,4 +52,13 @@ export function Popup({ children }) {
   )
 }
 
-export const usePopup = () => useContext(PopUpContext);   // create custome hook for reused 
+// Custom hook
+export const usePopup = (): PopupContextType => {
+  const context = useContext(PopUpContext);
+
+  if (!context) {
+    throw new Error("usePopup must be used inside Popup Provider");
+  }
+
+  return context;
+};

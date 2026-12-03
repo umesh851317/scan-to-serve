@@ -1,14 +1,12 @@
-import React from "react";
 import {
        CheckCircle,
        ChefHat,
        Clock,
        ConciergeBell,
        PackageCheck,
-       XCircle,
 } from "lucide-react";
 
-const KitchenTabs = ({ KitchenTabsProps }) => {
+const KitchenTabs = ({ KitchenTabsProps }: any) => {
        const { activeTab, setActiveTab, getCount } = KitchenTabsProps
        const tabs = [
               {

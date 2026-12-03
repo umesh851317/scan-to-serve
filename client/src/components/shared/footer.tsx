@@ -2,10 +2,9 @@ import {
        Home,
        ClipboardList,
        Table2,
-       UtensilsCrossed,
 } from "lucide-react";
 
-const Footer = ({ homeCompo }) => {
+const Footer = ({ homeCompo }:any) => {
        const { adminCompo, setAdminCompo } = homeCompo
        return (
               <div

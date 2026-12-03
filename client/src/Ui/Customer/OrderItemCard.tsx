@@ -5,7 +5,7 @@ import EditOrderPopUP from './EditOrderPopUP';
 import { useCustomerAuth } from '../../context/CustomerContext';
 import axios from 'axios';
 
-const OrderItemCard = ({ orderprops }) => {
+const OrderItemCard = ({ orderprops }:any) => {
        const { customerDetails, setAllOrders } = useCustomerAuth()
        const { order, expanded } = orderprops
        const isPending = order.status === "Pending";

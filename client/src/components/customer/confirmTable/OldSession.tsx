@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 
-const OldSession = ({ customerData }) => {
+const OldSession = ({ customerData }: any) => {
        const navigate = useNavigate()
        const [loading, setLoading] = useState(false)
        const { handleSave } = customerData

@@ -4,7 +4,7 @@ import { useCustomerAuth } from '../../context/CustomerContext';
 import { usePopup } from '../../context/Popup';
 import { useState } from 'react';
 
-const CancelOrderPopUP = ({ cancelProps }) => {
+const CancelOrderPopUP = ({ cancelProps }:any) => {
        const [loading, setLoading] = useState(false)
        const { setPopup, setShowPopUp } = usePopup();
        const { setCancelOrderPopUP, order } = cancelProps

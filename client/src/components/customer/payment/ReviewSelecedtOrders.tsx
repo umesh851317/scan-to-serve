@@ -1,5 +1,5 @@
 
-const ReviewSelecedtOrders = ({ revieProps }) => {
+const ReviewSelecedtOrders = ({ revieProps }:any) => {
        const { selectedOrderData, totalAmount, paymentMethod, setShowPaymentConfirm, setPaymentMethod, paymentLoading, handleConfirmPayment } = revieProps
        return (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
@@ -20,7 +20,7 @@ const ReviewSelecedtOrders = ({ revieProps }) => {
                             {/* Selected Orders */}
                             <div className="max-h-64 space-y-2 overflow-y-auto px-5 py-4">
 
-                                   {selectedOrderData.map((order) => {
+                                   {selectedOrderData.map((order: any) => {
                                           const itemCount = order.orders.reduce(
                                                  (total: number, item: any) =>
                                                         total + item.quantity,

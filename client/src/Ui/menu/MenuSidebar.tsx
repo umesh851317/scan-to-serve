@@ -4,7 +4,7 @@ import {
        RotateCcw,
 } from "lucide-react";
 
-const MenuSidebar = ({ menuSidebarProps }) => {
+const MenuSidebar = ({ menuSidebarProps }:any) => {
        const { setShowMenuForm, search, setSearch, selectedCategory, setSelectedCategory, selectedType, setSelectedType, selectedPrice, setSelectedPrice, resetFilters, menuItemes } = menuSidebarProps
 
        const categories = [

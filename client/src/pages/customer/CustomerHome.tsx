@@ -19,7 +19,7 @@ const CustomerHome = () => {
        const { showPopUp } = usePopup();
        const { customerDetails, cart, setAllOrders } = useCustomerAuth();
        const { setPopup, setShowPopUp } = usePopup();
-       const [menu, setMenu] = useState([])
+       const [menu, setMenu] = useState<any>([])
        const [customerCompo, setCustomerCompo] = useState("menu")
        const [activeCategory, setActiveCategory] = useState("All");
        const [isOpenNavigation, setIsOpenNavigation] = useState(false);
@@ -66,7 +66,7 @@ const CustomerHome = () => {
                             })
                             setShowPopUp(true)
                      }
-              } catch (error) {
+              } catch (error: any) {
                      console.log("error:", error)
                      if (error.response) {
                             setPopup({
@@ -92,11 +92,11 @@ const CustomerHome = () => {
               getMenu();
               GetAllSessionOrders();
        }, [])
-       const categories = ["All", ...new Set(menu.map(item => item.category))];
+       const categories = ["All", ...new Set(menu.map((item: any) => item.category))];
        const filteredFoods =
               activeCategory === "All"
                      ? menu
-                     : menu.filter((food) => food.category === activeCategory);
+                     : menu.filter((food: any) => food.category === activeCategory);
        useEffect(() => {
               const sessionId = customerDetails.sessionId
               if (!sessionId) return;

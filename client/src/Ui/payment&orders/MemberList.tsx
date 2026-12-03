@@ -1,4 +1,4 @@
-const MemberList = ({ members }) => {
+const MemberList = ({ members }:any) => {
        return (
               <section className="rounded-2xl bg-[#292929] p-4">
 

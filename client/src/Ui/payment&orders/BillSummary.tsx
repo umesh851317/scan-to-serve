@@ -1,6 +1,6 @@
 import React from "react";
 
-const BillSummary = ({ billSummaryProps }) => {
+const BillSummary = ({ billSummaryProps }:any) => {
        const { totalTableAmount, paidAmount, pendingAmount, remainingAmount, tableNumber } = billSummaryProps
        return (
               <div className="rounded-2xl bg-[#292929] p-4 w-full">

@@ -9,7 +9,7 @@ import {
        LogOut,
 } from "lucide-react";
 
-const NavigationPopUp = ({ navigationProps }) => {
+const NavigationPopUp = ({ navigationProps }:any) => {
        const {
               setIsOpenNavigation,
               setCustomerCompo,

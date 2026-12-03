@@ -2,7 +2,7 @@ import axios from "axios";
 import { useCustomerAuth } from "../../context/CustomerContext";
 import { Loader } from "lucide-react";
 
-const ProtectCustomerRoute = ({ children }) => {
+const ProtectCustomerRoute = ({ children }: any) => {
        const { customerDetails, loading, sessionActive } = useCustomerAuth();
        const handleEndSession = async () => {
               try {

@@ -3,7 +3,7 @@ import { Minus, Plus } from "lucide-react";
 import { useCustomerAuth } from "../../../context/CustomerContext";
 import OrderSummary from "../../../Ui/Customer/OrderSummary";
 
-const Cart = ({ cartProps }) => {
+const Cart = ({ cartProps }:any) => {
        const [showOrderPopup, setShowOrderPopup] = useState(false);
        const { setCustomerCompo } = cartProps
        const { totalCartItems, cart, increaseQty, decreaseQty, } = useCustomerAuth()

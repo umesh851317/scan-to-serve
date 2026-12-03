@@ -14,9 +14,9 @@ import socket from "../socket/socket";
 
 const Admin = () => {
        const { showPopUp, setPopup, setShowPopUp } = usePopup();
-       const [adminCompo, setAdminCompo] = useState("Profile");
-       const [tables, setTables] = useState([])
-       const [restaurantId, setRestaurantId] = useState(null)
+       const [adminCompo, setAdminCompo] = useState<any>("Profile");
+       const [tables, setTables] = useState<any[]>([])
+       const [restaurantId, setRestaurantId] = useState<any>(null)
        const fetchTables = async () => {
               try {
                      const { data } = await axios.get(

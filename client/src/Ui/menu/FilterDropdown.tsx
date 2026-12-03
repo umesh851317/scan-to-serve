@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const FilterDropdown = ({ title, value, options, onChange }) => {
+const FilterDropdown = ({ title, value, options, onChange }: any) => {
        const [open, setOpen] = useState(false);
 
        return (
@@ -27,7 +27,7 @@ const FilterDropdown = ({ title, value, options, onChange }) => {
                                 bg-[#262626] border border-[#333]
                                 rounded-lg p-2 z-30">
 
-                                   {options.map((option) => (
+                                   {options.map((option: any) => (
                                           <button
                                                  key={option}
                                                  onClick={() => {

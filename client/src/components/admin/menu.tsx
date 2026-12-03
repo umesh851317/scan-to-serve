@@ -14,7 +14,7 @@ const Menu = () => {
 
        // Loading and error states
        const [loading, setLoading] = useState(true);
-       const [error, setError] = useState("");
+       const [, setError] = useState("");
 
        // Filter states
        const [search, setSearch] = useState("");

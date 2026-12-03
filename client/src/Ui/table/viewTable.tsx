@@ -2,8 +2,7 @@ import axios from "axios";
 import { QRCodeCanvas } from "qrcode.react";
 import { useEffect, useState } from "react";
 
-// import { QRCodeCanvas } from "qrcode.react";
-const ViewTable = ({ tableData }) => {
+const ViewTable = ({ tableData }: any) => {
        const { viewTable, setViewTable } = tableData
        const URl = `${import.meta.env.VITE_API_URL}/confirmTable/${viewTable._id}`
        const [joinMember, setJoinMember] = useState([])

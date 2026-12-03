@@ -1,7 +1,6 @@
 import { Banknote, CreditCard } from 'lucide-react'
-import React, { useState } from 'react'
 
-const PaymentType = ({ paymentTypeProps }) => {
+const PaymentType = ({ paymentTypeProps }:any) => {
        const { selectedOrders, totalAmount, setPaymentMethod, setShowPaymentConfirm, paymentLoading } = paymentTypeProps
 
        const handlePaymentClick = (method: any) => {

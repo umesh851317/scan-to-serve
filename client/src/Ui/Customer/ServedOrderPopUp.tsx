@@ -1,6 +1,6 @@
 import { AlertTriangle, XCircle } from 'lucide-react';
 
-const ServedOrderPopUp = ({ servedProps }) => {
+const ServedOrderPopUp = ({ servedProps }:any) => {
        const { setCancelOrderPopUP, order } = servedProps
 
        return (

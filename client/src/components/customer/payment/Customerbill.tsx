@@ -14,11 +14,11 @@ declare global {
               Razorpay: any;
        }
 }
-const CustomerBill = ({ CustomerBillProps }) => {
+const CustomerBill = ({ CustomerBillProps }:any) => {
        const { setPopup, setShowPopUp } = usePopup();
        const { setCustomerCompo } = CustomerBillProps;
        const { allOrders, setAllOrders } = useCustomerAuth();
-       const [selectedOrders, setSelectedOrders] = useState([]);
+       const [selectedOrders, setSelectedOrders] = useState<any[]>([]);
        const [paymentMethod, setPaymentMethod] = useState(null);
        const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
        const [paymentLoading, setPaymentLoading] = useState(false);

@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { usePopup } from "../../context/Popup";
 
-export default function Register({ setIsRegister }) {
+export default function Register({ setIsRegister }: any) {
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false);
        const [formData, setFormData] = useState({
@@ -15,20 +15,20 @@ export default function Register({ setIsRegister }) {
               role: "Admin",
        });
 
-       const handleChange = (e:any) => {
+       const handleChange = (e: any) => {
               setFormData((prev) => ({
                      ...prev,
                      [e.target.name]: e.target.value,
               }));
        };
 
-       const handleSubmit = async (e:any) => {
+       const handleSubmit = async (e: any) => {
               e.preventDefault();
               try {
                      setLoading(true);
                      const { data } = await axios.post(`${import.meta.env.VITE_API}/auth/`, formData,
                             { withCredentials: true }
-                     );                     
+                     );
                      setShowPopUp(true)
                      setPopup({
                             msg: data.message,
@@ -37,7 +37,7 @@ export default function Register({ setIsRegister }) {
                      if (data.success) {
                             setIsRegister(false)
                      }
-              } catch (err) {
+              } catch (err: any) {
                      console.log(err.response?.data?.message || "Registration failed");
               } finally {
                      setTimeout(() => {

@@ -29,7 +29,7 @@ const Orders = () => {
                      : allOrders.filter(
                             (order: any) => order.status === statusFilter
                      );
-       const statusConfig = {
+       const statusConfig:any = {
               Pending: {
                      bg: "bg-orange-50",
                      iconBg: "bg-orange-100",
@@ -119,7 +119,7 @@ const Orders = () => {
                                    </div>
                             ) : (
                                    filteredOrders.map((order: any) => {
-                                          const config = statusConfig[order.status];
+                                          const config = statusConfig[order.status as keyof typeof statusConfig];
                                           const StatusIcon = config.Icon;
                                           return (
                                                  <div key={order._id}

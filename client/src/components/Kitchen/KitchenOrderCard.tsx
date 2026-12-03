@@ -6,7 +6,7 @@ import {
        Loader,
 } from "lucide-react";
 
-const KitchenOrderCard = ({ OrderCardProps }) => {
+const KitchenOrderCard = ({ OrderCardProps }: any) => {
        const { order, getTimeAgo, updateStatus, loading, requestForServedOrder } = OrderCardProps;
        const getNextStatus = (status: any) => {
               if (status === "Pending") return "Preparing";
@@ -160,26 +160,26 @@ const KitchenOrderCard = ({ OrderCardProps }) => {
                      <div className="px-3 pb-3 mt-auto flex">
                             {
                                    order.status !== "Cancel" &&
-                                          (
-                                                 <button
-                                                        disabled={order.status === "Served" || loading || order.status === "Cancel"}
-                                                        onClick={() =>
-                                                               order.status === "Ready"
-                                                                      ? requestForServedOrder(order._id)
-                                                                      : updateStatus(order._id, getNextStatus(order.status))
-                                                        }
-                                                        className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-400 ${style.button}`}>
-                                                        {
-                                                               loading ? (
-                                                                      <Loader className="animate-spin" />
-                                                               ) : (
-                                                                      <>
-                                                                             {getButtonIcon(order.status)}
-                                                                             {getButtonText(order.status)}
-                                                                      </>
-                                                               )}
-                                                 </button>
-                                          ) 
+                                   (
+                                          <button
+                                                 disabled={order.status === "Served" || loading || order.status === "Cancel"}
+                                                 onClick={() =>
+                                                        order.status === "Ready"
+                                                               ? requestForServedOrder(order._id)
+                                                               : updateStatus(order._id, getNextStatus(order.status))
+                                                 }
+                                                 className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-400 ${style.button}`}>
+                                                 {
+                                                        loading ? (
+                                                               <Loader className="animate-spin" />
+                                                        ) : (
+                                                               <>
+                                                                      {getButtonIcon(order.status)}
+                                                                      {getButtonText(order.status)}
+                                                               </>
+                                                        )}
+                                          </button>
+                                   )
                             }
                      </div>
 

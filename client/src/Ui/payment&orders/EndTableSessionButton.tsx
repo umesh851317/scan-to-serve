@@ -8,7 +8,7 @@ import {
 import axios from "axios";
 import { usePopup } from "../../context/Popup";
 
-const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
+const EndTableSessionButton = ({ EndTableSessionButtonProps }: any) => {
        const { sessionId, orders = [], setTables, setSelectedTable, tableId } = EndTableSessionButtonProps;
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false);
@@ -69,7 +69,7 @@ const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
                                    data.message || "Unable to end the table session."
                             );
                      }
-              } catch (error) {
+              } catch (error: any) {
                      console.error("Failed to end table session:", error);
 
                      window.alert(
@@ -156,7 +156,7 @@ const EndTableSessionButton = ({ EndTableSessionButtonProps }) => {
                                                  </p>
 
                                                  <div className="max-h-60 space-y-3 overflow-y-auto">
-                                                        {unfinishedOrders.map((order) => (
+                                                        {unfinishedOrders.map((order: any) => (
                                                                <div
                                                                       key={order._id}
                                                                       className="flex items-center justify-between gap-3 rounded-xl border border-red-100 bg-red-50 p-3"

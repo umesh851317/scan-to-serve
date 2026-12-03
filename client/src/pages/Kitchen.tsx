@@ -11,11 +11,11 @@ import socket from '../socket/socket';
 
 const Kitchen = () => {
        const { showPopUp, setPopup, setShowPopUp } = usePopup();
-       const [loadingOrderId, setLoadingOrderId] = useState(null);
-       const [loading, setLoading] = useState(false)
-       const [activeTab, setActiveTab] = useState("All");
-       const [currentTime, setCurrentTime] = useState(new Date());
-       const [orders, setOrders] = useState([])
+       const [loadingOrderId, setLoadingOrderId] = useState<any>(null);
+       const [, setLoading] = useState<any>(false)
+       const [activeTab, setActiveTab] = useState<any>("All");
+       const [currentTime] = useState<any>(new Date());
+       const [orders, setOrders] = useState<any[]>([]);
        const { authUser } = useAuth();
        const { restaurantId } = authUser;
 
@@ -36,7 +36,7 @@ const Kitchen = () => {
        const filteredOrders = useMemo(() => {
               if (activeTab === "All") return orders;
 
-              return orders.filter((order) => order.status === activeTab);
+              return orders.filter((order:any) => order.status === activeTab);
        }, [orders, activeTab]);
 
        const getCount = (status: any) => {
@@ -44,7 +44,7 @@ const Kitchen = () => {
                      return orders.length;
               }
               return orders.filter(
-                     (order) => order.status === status
+                     (order:any) => order.status === status
               ).length;
        };
 
@@ -73,8 +73,8 @@ const Kitchen = () => {
                             }
                      )
                      if (data.success) {
-                            setOrders((prevOrders) =>
-                                   prevOrders.map((order) =>
+                            setOrders((prevOrders:any) =>
+                                   prevOrders.map((order:any) =>
                                           order._id === OrderId
                                                  ? {
                                                         ...order,
@@ -171,8 +171,8 @@ const Kitchen = () => {
               }
 
               const handleUpdateOrder = (data: any) => {
-                     setOrders((prevOrders) =>
-                            prevOrders.map((order) =>
+                     setOrders((prevOrders:any) =>
+                            prevOrders.map((order:any) =>
                                    order._id === data.orderId
                                           ? {
                                                  ...order,
@@ -200,8 +200,8 @@ const Kitchen = () => {
               }
 
               const handleCancelOrder = (data: any) => {
-                     setOrders((prevOrders) =>
-                            prevOrders.map((order) =>
+                     setOrders((prevOrders:any) =>
+                            prevOrders.map((order:any) =>
                                    order._id === data.orderId
                                           ? { ...order, status: "Cancel" }
                                           : order
@@ -215,8 +215,8 @@ const Kitchen = () => {
               }
 
               const handlecustomerNotReceived = (data: any) => {
-                     setOrders((prevOrders) =>
-                            prevOrders.map((order) =>
+                     setOrders((prevOrders:any) =>
+                            prevOrders.map((order:any) =>
                                    order._id === data.orderId
                                           ? { ...order, status: "Ready" }
                                           : order
@@ -276,7 +276,7 @@ const Kitchen = () => {
                                                  <EmptyOrders activeTab={activeTab} />
                                           ) : (
                                                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-                                                        {filteredOrders.map((order) => (
+                                                        {filteredOrders.map((order:any) => (
                                                                <KitchenOrderCard
                                                                       key={order._id}
                                                                       OrderCardProps={{

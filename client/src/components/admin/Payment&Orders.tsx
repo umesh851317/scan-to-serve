@@ -6,16 +6,16 @@ import { Loader } from 'lucide-react';
 import socket from '../../socket/socket';
 import { usePopup } from '../../context/Popup';
 
-const PaymentANDorders = ({ paymentProps }) => {
+const PaymentANDorders = ({ paymentProps }:any) => {
        const { tables, setTables } = paymentProps
        const [loading, setLoading] = useState(false)
-       const [selectedTable, setSelectedTable] = useState(null);
-       const [cashRequest, setCashRequest] = useState(null)
+       const [selectedTable, setSelectedTable] = useState<any>(null);
+       const [cashRequest, setCashRequest] = useState<any>(null)
        const [tableMembers, setTableMembers] = useState<any[]>([]);
-       const [sessionOrders, setSessionOrders] = useState([])
+       const [sessionOrders, setSessionOrders] = useState<any>([])
        const { setPopup, setShowPopUp } = usePopup();
        const [isSessionEnd, setIsSessionEnd] = useState(false);
-       const [paymentRequest, setPaymentRequest] = useState([])
+       const [paymentRequest, setPaymentRequest] = useState<any>([])
        const fetchTableSession = async () => {
               setLoading(true)
               try {
@@ -30,7 +30,7 @@ const PaymentANDorders = ({ paymentProps }) => {
                             setSessionOrders(data.response.SessionOrders)
                             setIsSessionEnd(data.response?.sessionEnd)
                      }
-              } catch (error) {
+              } catch (error:any) {
                      console.log("error", error);
                      if (error.response) {
                             setPopup({
@@ -55,7 +55,7 @@ const PaymentANDorders = ({ paymentProps }) => {
                      if (data.success) {
                             setPaymentRequest(data.paymentRequest);
                      }
-              } catch (error) {
+              } catch (error:any) {
                      console.log("error", error);
                      if (error.response) {
                             setPopup({

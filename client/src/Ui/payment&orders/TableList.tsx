@@ -1,6 +1,6 @@
 import React from "react";
 
-const TableList = ({ tableListProps }) => {
+const TableList = ({ tableListProps }:any) => {
        const { tables, selectedTable, setSelectedTable, paymentRequest, setCashRequest } = tableListProps
        return (
               <aside className="w-70 shrink-0 border-r border-gray-700 bg-[#252525]">

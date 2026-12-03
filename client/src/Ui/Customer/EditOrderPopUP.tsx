@@ -10,7 +10,7 @@ import { usePopup } from "../../context/Popup";
 import { useState } from "react";
 import { useCustomerAuth } from "../../context/CustomerContext";
 
-const EditOrderPopUP = ({ editProps }) => {
+const EditOrderPopUP = ({ editProps }:any) => {
        const {  setAllOrders } = useCustomerAuth();
        const { setEditOrderPopUP, order } = editProps;
        const { setPopup, setShowPopUp } = usePopup();

@@ -2,7 +2,7 @@ import axios from "axios";
 import { Banknote, CheckCircle2, Loader } from "lucide-react";
 import { useState } from "react";
 import { usePopup } from "../../context/Popup";
-const CashPaymentRequest = ({ CashPaymentRequestProps }) => {
+const CashPaymentRequest = ({ CashPaymentRequestProps }:any) => {
        const { request, setCashRequest, setPaymentRequest, setSessionOrders } = CashPaymentRequestProps
        const { setPopup, setShowPopUp } = usePopup();
        const [loading, setLoading] = useState(false)

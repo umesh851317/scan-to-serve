@@ -2,11 +2,12 @@ import axios from "axios";
 import { Check, Loader } from "lucide-react";
 import React, { useState } from "react";
 import { usePopup } from "../../context/Popup";
-const OrderList = ({ ordersListProps }) => {
+const OrderList = ({ ordersListProps }: any) => {
        const { setPopup, setShowPopUp } = usePopup();
        const { orders, sessionId, tableId, setSessionOrders } = ordersListProps
        const [loading, setLoading] = useState(false)
-       const [selectedOrders, setSelectedOrders] = useState([]);
+       const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
+       console.log(selectedOrders)
        const toggleOrder = (orderId: any) => {
               setSelectedOrders((prev) =>
                      prev.includes(orderId)
@@ -96,7 +97,7 @@ const OrderList = ({ ordersListProps }) => {
                                           const isUnpaid = order.paymentStatus === "UNPAID";
                                           const isPaid = order.paymentStatus === "PAID";
                                           const isFailed = order.paymentStatus === "FAILED";
-                                          const customerNotReceived = order.customerReceived === "NotYet"
+                                          // const customerNotReceived = order.customerReceived === "NotYet"
                                           const isSelected = selectedOrders.includes(order._id);
 
                                           const itemCount =

@@ -1,6 +1,6 @@
 import { Eye, Pencil, Trash2, Users } from 'lucide-react';
 
-const TableCard = ({ tableData }) => {
+const TableCard = ({ tableData }: any) => {
        const { table, setDeleteTableId, setShowTableForm, setEditTable, setViewTable } = tableData;
        return (
               <div className="bg-[#242424] border border-[#333] rounded-2xl p-4 hover:border-[#555] transition">

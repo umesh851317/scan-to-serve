@@ -1,7 +1,7 @@
 import { ArrowRight, Loader2, ShoppingCart, UtensilsCrossed } from 'lucide-react';
 import { useCustomerAuth } from '../../../context/CustomerContext';
 
-const CustomerMenu = ({ menuProps }) => {
+const CustomerMenu = ({ menuProps }:any) => {
   const { cart, totalCartItems, increaseQty, decreaseQty } = useCustomerAuth();
   const { filteredFoods, setCustomerCompo, categories, activeCategory, setActiveCategory, loading } = menuProps
   if (loading) {

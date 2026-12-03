@@ -1,7 +1,7 @@
 
-const MenuCard = ({ menuData }) => {
+const MenuCard = ({ menuData }: any) => {
        const { menu, setMenuID, setShowMenuForm, setShowDelete } = menuData
-       
+
        return (
               <div className="bg-[#262626] rounded-xl overflow-hidden flex flex-col h-full">
                      {/* Image */}
@@ -46,7 +46,7 @@ const MenuCard = ({ menuData }) => {
 
                                    <button onClick={() => {
                                           setMenuID(menu),
-                                          setShowMenuForm(true)
+                                                 setShowMenuForm(true)
                                    }}
                                           className="flex-1 py-2 rounded-lg bg-blue-500/20 text-blue-400">
                                           Edit

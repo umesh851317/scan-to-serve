@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useCustomerAuth } from '../../context/CustomerContext';
 import { usePopup } from '../../context/Popup';
 
-const OrderSummary = ({ orderSummaryProps }) => {
+const OrderSummary = ({ orderSummaryProps }:any) => {
        const [loading, setLoading] = useState(false)
        const { setPopup, setShowPopUp } = usePopup();
        const { cart, setCart, setAllOrders } = useCustomerAuth()

@@ -1,11 +1,10 @@
 
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
        User,
        Store,
        Users,
-       LogOut,
 } from "lucide-react";
 import AdminInfo from "../../Ui/profile/AdminInfo";
 import { useAuth } from "../../context/AuthContext";
@@ -57,7 +56,7 @@ const Profile = () => {
                      setShowPopUp(true)
                      setUser(data.response);
                      return true
-              } catch (error) {
+              } catch (error: any) {
                      setPopup({
                             msg: error,
                             bgColor: "bg-green-500"

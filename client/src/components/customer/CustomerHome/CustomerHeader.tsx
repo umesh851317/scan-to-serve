@@ -1,7 +1,7 @@
 import { LucideMoreVertical } from 'lucide-react'
 import { useCustomerAuth } from '../../../context/CustomerContext'
 
-const CustomerHeader = ({ headerProps }) => {
+const CustomerHeader = ({ headerProps }: any) => {
   const { customerDetails } = useCustomerAuth()
   const { setIsOpenNavigation } = headerProps;
   return (

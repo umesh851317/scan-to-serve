@@ -1,7 +1,6 @@
-import React from "react";
 import { PackageOpen } from "lucide-react";
 
-const EmptyOrders = ({ activeTab }) => {
+const EmptyOrders = ({ activeTab }:any) => {
        const getMessage = () => {
               if (activeTab === "all") {
                      return "There are no orders right now.";

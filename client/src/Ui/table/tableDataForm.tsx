@@ -2,7 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { usePopup } from "../../context/Popup";
 
-const TableDataForm = ({ tableData }) => {
+const TableDataForm = ({ tableData }: any) => {
        const { setPopup, setShowPopUp } = usePopup();
        const { setTables, setShowTableForm, editTable, setEditTable } = tableData;
 

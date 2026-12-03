@@ -5,7 +5,7 @@ import EndTableSessionButton from "./EndTableSessionButton";
 import MemberList from "./MemberList";
 import OrderList from "./OrderList";
 
-const SessionDetails = ({ sessionDetailsProps }) => {
+const SessionDetails = ({ sessionDetailsProps }:any) => {
        const { table, cashRequest, members, sessionOrders, loading, setTables, setSelectedTable, isSessionEnd, setCashRequest,
               setPaymentRequest, setSessionOrders } = sessionDetailsProps;
        const totalTableAmount = sessionOrders

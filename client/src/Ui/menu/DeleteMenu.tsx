@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { usePopup } from '../../context/Popup';
-const DeleteMenu = ({ menuData }) => {
+const DeleteMenu = ({ menuData }:any) => {
        const { setPopup, setShowPopUp } = usePopup();
        const { menuID, setMenuID, setMenuItemes, setShowDelete } = menuData
 

@@ -51,7 +51,7 @@ const StaffManagement = () => {
               }
        }
        // ROLE ICON
-       const getRoleIcon = (role) => {
+       const getRoleIcon = (role:any) => {
               if (role === "Admin") {
                      return <ShieldCheck size={16} />;
               }

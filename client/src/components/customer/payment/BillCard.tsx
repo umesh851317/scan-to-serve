@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 
-const BillCard = ({ billCardProps }) => {
+const BillCard = ({ billCardProps }:any) => {
        const { orders, selectedOrders, toggleOrder } = billCardProps
        return (
               <>

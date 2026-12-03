@@ -43,7 +43,7 @@ const ConfirmTable = () => {
                      })
                      setShowPopUp(true)
                      return data
-              } catch (error) {
+              } catch (error:any) {
                      setPopup({
                             msg: error,
                             bgColor: "bg-green-500"

@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
-const NewSession = ({ customerData }) => {
+const NewSession = ({ customerData }: any) => {
        const navigate = useNavigate();
        const [loading, setLoading] = useState(false)
        const { handleSave } = customerData
