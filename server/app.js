@@ -13,7 +13,7 @@ const server = http.createServer(app);
 const allowedOrigins = [           // client request which is express only allow
        "http://localhost:5174",
        "http://localhost:5173",
-       "https://scan-to-serve-xi-blush.vercel.app",
+       "https://scan-to-serve.vercel.app",
 ];
 
 // Create Socket.IO server
