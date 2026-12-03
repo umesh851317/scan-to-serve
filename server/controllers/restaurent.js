@@ -1,5 +1,5 @@
 const bcrypt = require("bcrypt");
-const Restaurant = require("../models/restaurant");
+const Restaurant = require("../models/Restaurant");
 
 async function getResaurentDetail(req, res) {
        try {

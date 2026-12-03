@@ -122,7 +122,7 @@ const ViewTable = ({ tableData }) => {
                                           </div>
                                           <div className="bg-white p-4 rounded-3xl shrink-0">
                                                  <QRCodeCanvas
-                                                        value={viewTable.qrCode}
+                                                        value={URl}
                                                         size={200}
                                                  />
                                           </div>

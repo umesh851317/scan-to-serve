@@ -1,5 +1,5 @@
 const bcrypt = require("bcrypt");
-const Restaurant = require("../models/restaurant");
+const Restaurant = require("../models/Restaurant");
 const User = require("../models/User");
 const { setUser, getUser } = require("../service/auth");
 
