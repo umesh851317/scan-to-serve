@@ -107,14 +107,21 @@ async function handleJoinTable(req, res) {
               restaurantId: tableData.restaurantId,
               sessionId: tableSession._id,
        }
+       
+       const isProduction = process.env.NODE_ENV === "production";
        res.cookie("customerInfo", customeCookies, {
-              httpOnly: true,      // prevents JavaScript running in the browser
-              maxAge: 1 * 2 * 60 * 60 * 1000,   // The cookie expires after 1 days.(3,600,000ms)
+              httpOnly: true,
+              secure: isProduction,
+              sameSite: isProduction ? "none" : "lax",
+              maxAge: 2 * 60 * 60 * 1000, // 2 hours
        });
+
        res.cookie("isAlredyJoinTable", true, {
               httpOnly: false,
-              maxAge: 1 * 2 * 60 * 60 * 1000
-       })
+              secure: isProduction,
+              sameSite: isProduction ? "none" : "lax",
+              maxAge: 2 * 60 * 60 * 1000, // 2 hours
+       });
 
        // for real time updates
        const io = req.app.get("io");
