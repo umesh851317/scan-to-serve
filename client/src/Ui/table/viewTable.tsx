@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const ViewTable = ({ tableData }: any) => {
        const { viewTable, setViewTable } = tableData
-       const URl = `${import.meta.env.VITE_API_URL}/confirmTable/${viewTable._id}`
+       const URl = `${window.location.origin}/confirmTable/${viewTable._id}`
        const [joinMember, setJoinMember] = useState([])
        const fetchTableData = async () => {
               try {
