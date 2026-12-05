@@ -7,7 +7,6 @@ const OrderList = ({ ordersListProps }: any) => {
        const { orders, sessionId, tableId, setSessionOrders } = ordersListProps
        const [loading, setLoading] = useState(false)
        const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
-       console.log(selectedOrders)
        const toggleOrder = (orderId: any) => {
               setSelectedOrders((prev) =>
                      prev.includes(orderId)

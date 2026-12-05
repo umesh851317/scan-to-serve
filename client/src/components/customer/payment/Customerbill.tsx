@@ -14,7 +14,7 @@ declare global {
               Razorpay: any;
        }
 }
-const CustomerBill = ({ CustomerBillProps }:any) => {
+const CustomerBill = ({ CustomerBillProps }: any) => {
        const { setPopup, setShowPopUp } = usePopup();
        const { setCustomerCompo } = CustomerBillProps;
        const { allOrders, setAllOrders } = useCustomerAuth();
@@ -117,7 +117,7 @@ const CustomerBill = ({ CustomerBillProps }:any) => {
                             }
                      }
 
-              } catch (error) {
+              } catch (error: any) {
                      console.error("Payment error:", error);
               } finally {
                      setPaymentLoading(false);

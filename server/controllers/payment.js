@@ -1,6 +1,7 @@
 const razorpay = require("../config/razorpay");
 const OrderDetails = require("../models/OrderDetails");
 const PaymentDetails = require("../models/Payment");
+const Table = require("../models/Table");
 
 async function handleCalculeteBill(req, res) {
        try {
@@ -67,7 +68,6 @@ async function RequestCashPayment(req, res) {
                      orderDetails.push(orderPayLoad)
                      return total + orderTotal;
               }, 0);
-
               if (!totalAmount) {
                      return res.json({
                             success: false,
@@ -104,27 +104,29 @@ async function RequestCashPayment(req, res) {
                             message: "request failed for cash payment"
                      })
               }
+              const tableData = await Table.findById(tableId);
               // for real time updates
               const io = req.app.get("io");
               const room = String(restaurantId)
               io.to(room).emit("cash-Payment-Request", {
-                     message: `new cash request from ${updateOrdersData.tableNumber} ...!`,
+                     message: `New cash request from Table ${tableData.tableNumber}!`,
                      paymentDetails
               });
               return res.json({
                      response: {
                             paymentStatus: "PENDING",
                             paymentId: paymentDetails._id,
-                            orderId:updateOrdersData
+                            orderId: updateOrdersData
                      },
                      success: true,
-                     message: "request send for cash payment"
+                     message: "request send for cash payment...."
               })
        } catch (error) {
+              console.error("RequestCashPayment Error:", error);
               return res.status(500).json({
-                     success: true,
-                     message: "request send for cash payment"
-              })
+                     success: false,
+                     message: error.message
+              });
        }
 }
 

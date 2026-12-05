@@ -6,11 +6,11 @@ import { Loader } from 'lucide-react';
 import socket from '../../socket/socket';
 import { usePopup } from '../../context/Popup';
 
-const PaymentANDorders = ({ paymentProps }:any) => {
+const PaymentANDorders = ({ paymentProps }: any) => {
        const { tables, setTables } = paymentProps
        const [loading, setLoading] = useState(false)
-       const [selectedTable, setSelectedTable] = useState<any>(null);
-       const [cashRequest, setCashRequest] = useState<any>(null)
+       const [selectedTable, setSelectedTable] = useState<any>({});
+       const [cashRequest, setCashRequest] = useState<any[]>([])
        const [tableMembers, setTableMembers] = useState<any[]>([]);
        const [sessionOrders, setSessionOrders] = useState<any>([])
        const { setPopup, setShowPopUp } = usePopup();
@@ -30,7 +30,7 @@ const PaymentANDorders = ({ paymentProps }:any) => {
                             setSessionOrders(data.response.SessionOrders)
                             setIsSessionEnd(data.response?.sessionEnd)
                      }
-              } catch (error:any) {
+              } catch (error: any) {
                      console.log("error", error);
                      if (error.response) {
                             setPopup({
@@ -55,7 +55,7 @@ const PaymentANDorders = ({ paymentProps }:any) => {
                      if (data.success) {
                             setPaymentRequest(data.paymentRequest);
                      }
-              } catch (error:any) {
+              } catch (error: any) {
                      console.log("error", error);
                      if (error.response) {
                             setPopup({

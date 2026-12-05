@@ -18,6 +18,12 @@ async function VarifyCustomer(req, res, next) {
        const isCustomerVerify = await TableSession.findOne({
               "customerSummary._id": customerId
        });
+       if (!isCustomerVerify.isSessionActive) {
+              return res.json({
+                     success: false,
+                     message: "Current Table Session is not active...",
+              });
+       }
 
        if (!isCustomerVerify && isCustomerVerify.restaurantId == restaurantId) {
               return res.json({
